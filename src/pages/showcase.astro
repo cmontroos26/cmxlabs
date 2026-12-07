@@ -15,10 +15,8 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
   <link rel="canonical" href={canonicalURL} />
   <meta name="theme-color" content="#07070C" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/cmxlabs-favicon.svg" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content="CMX Labs — Portfolio Showcase" />
@@ -26,7 +24,6 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
   <meta property="og:image" content="https://www.cmxlabs.io/assets/og-cmxlabs.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -42,14 +39,18 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:     #07070C;
-      --bg-1:   #0D0D18;
-      --purple: #7C6EFA;
-      --t1:     rgba(255,255,255,0.95);
-      --t2:     rgba(255,255,255,0.55);
-      --t3:     rgba(255,255,255,0.28);
-      --bd:     rgba(255,255,255,0.08);
+      --bg:      #07070C;
+      --bg-1:    #0D0D18;
+      --purple:  #7C6EFA;
+      --teal:    #2DD4BF;
+      --t1:      rgba(255,255,255,0.95);
+      --t2:      rgba(255,255,255,0.55);
+      --t3:      rgba(255,255,255,0.28);
+      --bd:      rgba(255,255,255,0.07);
+      --bd-h:    rgba(124,110,250,0.35);
       --ease-out: cubic-bezier(0.16,1,0.3,1);
+      --device-border: #2e2e3e;
+      --device-bg: #111118;
     }
 
     html, body {
@@ -63,7 +64,7 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
     img { display: block; max-width: 100%; }
     a   { color: inherit; text-decoration: none; }
 
-    /* ── TOP BAR ── */
+    /* ─── TOP BAR ─────────────────────────────────────── */
     .sc-bar {
       position: sticky;
       top: 0;
@@ -74,7 +75,7 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
       gap: 16px;
       padding: 0 24px;
       height: 56px;
-      background: rgba(7,7,12,0.85);
+      background: rgba(7,7,12,0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--bd);
@@ -90,17 +91,12 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
       color: var(--t1);
     }
 
-    .sc-bar-brand svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
+    .sc-bar-brand svg { width: 22px; height: 22px; flex-shrink: 0; }
 
     .sc-bar-count {
       font-size: .75rem;
       color: var(--t3);
       font-weight: 500;
-      letter-spacing: .02em;
     }
 
     .sc-bar-cta {
@@ -113,130 +109,279 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
       color: #fff;
       font-size: .78rem;
       font-weight: 600;
-      letter-spacing: .01em;
-      transition: opacity .2s;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: opacity .2s;
     }
     .sc-bar-cta:hover { opacity: .85; }
 
-    /* ── GRID ── */
+    /* ─── GRID ────────────────────────────────────────── */
     .sc-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      padding: 3px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+      padding: 28px 20px;
+      max-width: 1300px;
+      margin: 0 auto;
     }
 
-    @media (max-width: 900px) {
-      .sc-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 480px) {
+      .sc-grid {
+        grid-template-columns: 1fr;
+        padding: 16px 12px;
+        gap: 16px;
+      }
     }
 
-    @media (max-width: 540px) {
-      .sc-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── TILE ── */
-    .sc-tile {
-      position: relative;
-      aspect-ratio: 16/9;
-      overflow: hidden;
+    /* ─── CARD ────────────────────────────────────────── */
+    .sc-card {
+      display: flex;
+      flex-direction: column;
       background: var(--bg-1);
-      display: block;
-      cursor: pointer;
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform .35s var(--ease-out), border-color .35s ease, box-shadow .35s ease;
     }
 
-    .sc-tile img {
+    .sc-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--bd-h);
+      box-shadow: 0 20px 60px rgba(124,110,250,.12);
+    }
+
+    /* ─── MOCKUP STAGE ───────────────────────────────── */
+    .sc-stage {
+      position: relative;
+      padding: 28px 24px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      /* Background: subtle radial glow */
+      background:
+        radial-gradient(ellipse 70% 60% at 40% 60%, rgba(124,110,250,.07) 0%, transparent 70%),
+        var(--bg-1);
+      min-height: 210px;
+    }
+
+    /* ─── LAPTOP ─────────────────────────────────────── */
+    .sc-laptop {
+      width: 72%;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .laptop-lid {
+      background: linear-gradient(145deg, #1e1e2a, #161620);
+      border: 1.5px solid var(--device-border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 5px 5px 0;
+    }
+
+    .laptop-screen {
+      background: #000;
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+    }
+
+    .laptop-screen img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      transition: transform .5s var(--ease-out);
-      will-change: transform;
     }
 
-    .sc-tile:hover img {
-      transform: scale(1.04);
+    .laptop-screen-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.15);
+      font-size: .7rem;
+      background: #0a0a12;
     }
 
-    /* Overlay */
-    .sc-overlay {
+    /* Hinge bar */
+    .laptop-hinge {
+      height: 5px;
+      background: linear-gradient(to bottom, #2a2a38, #1a1a28);
+      border: 1.5px solid var(--device-border);
+      border-top: 1px solid #252535;
+      border-radius: 0;
+    }
+
+    /* Base / keyboard */
+    .laptop-base {
+      height: 14px;
+      background: linear-gradient(to bottom, #232330, #1c1c28);
+      border: 1.5px solid var(--device-border);
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Trackpad */
+    .laptop-base::after {
+      content: '';
+      width: 28%;
+      height: 5px;
+      background: rgba(255,255,255,.06);
+      border-radius: 3px;
+    }
+
+    /* Feet */
+    .laptop-feet {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6%;
+    }
+
+    .laptop-feet::before,
+    .laptop-feet::after {
+      content: '';
+      width: 10%;
+      height: 3px;
+      background: #111;
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* ─── PHONE ──────────────────────────────────────── */
+    .sc-phone {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(7,7,12,.92) 0%,
-        rgba(7,7,12,.4)  45%,
-        transparent      100%
-      );
-      opacity: 0;
-      transition: opacity .3s ease;
+      bottom: 0;
+      right: 20px;
+      width: 22%;
+      z-index: 2;
+    }
+
+    .phone-body {
+      background: linear-gradient(145deg, #1e1e2a, #141420);
+      border: 1.5px solid var(--device-border);
+      border-radius: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px;
-      gap: 4px;
+      box-shadow: -4px 4px 20px rgba(0,0,0,.5);
     }
 
-    .sc-tile:hover .sc-overlay {
-      opacity: 1;
+    /* Dynamic island */
+    .phone-island {
+      height: 20px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .sc-overlay-cat {
-      font-size: .68rem;
+    .phone-island::after {
+      content: '';
+      width: 38%;
+      height: 10px;
+      background: #0a0a0a;
+      border-radius: 100px;
+      border: 1px solid #1a1a1a;
+    }
+
+    .phone-screen {
+      overflow: hidden;
+      aspect-ratio: 9/19;
+      background: #000;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .phone-screen-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #0a0a12;
+    }
+
+    /* Home indicator */
+    .phone-home {
+      height: 18px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phone-home::after {
+      content: '';
+      width: 38%;
+      height: 4px;
+      background: rgba(255,255,255,.25);
+      border-radius: 100px;
+    }
+
+    /* ─── CARD INFO ──────────────────────────────────── */
+    .sc-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--bd);
+    }
+
+    .sc-info-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .sc-info-cat {
+      font-size: .65rem;
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--purple);
     }
 
-    .sc-overlay-name {
-      font-size: 1.05rem;
+    .sc-info-name {
+      font-size: .95rem;
       font-weight: 700;
       color: var(--t1);
-      letter-spacing: -.01em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .sc-overlay-arrow {
-      width: 28px;
-      height: 28px;
+    .sc-info-arrow {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--purple);
+      border: 1px solid var(--bd);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transform: translateY(4px);
-      transition: transform .3s var(--ease-out);
+      transition: background .25s ease, border-color .25s ease;
     }
 
-    .sc-tile:hover .sc-overlay-arrow {
-      transform: translateY(0);
+    .sc-card:hover .sc-info-arrow {
+      background: var(--purple);
+      border-color: var(--purple);
     }
 
-    .sc-overlay-arrow svg {
-      width: 12px;
-      height: 12px;
-    }
+    .sc-info-arrow svg { width: 13px; height: 13px; }
 
-    /* Placeholder for missing thumbnail */
-    .sc-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--t3);
-      font-size: .8rem;
-    }
-
-    /* ── FOOTER ── */
+    /* ─── FOOTER ─────────────────────────────────────── */
     .sc-footer {
       display: flex;
       align-items: center;
@@ -247,14 +392,11 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
       font-size: .75rem;
       color: var(--t3);
       flex-wrap: wrap;
+      margin-top: 8px;
     }
 
-    .sc-footer a {
-      color: var(--t2);
-      transition: color .2s;
-    }
+    .sc-footer a { color: var(--t2); transition: color .2s; }
     .sc-footer a:hover { color: var(--t1); }
-
     .sc-footer-dot { opacity: .3; }
   </style>
 </head>
@@ -263,7 +405,6 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
   <!-- TOP BAR -->
   <header class="sc-bar">
     <a href="https://www.cmxlabs.io" class="sc-bar-brand" aria-label="CMX Labs home">
-      <!-- CMX Labs icon -->
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#7C6EFA" fill-opacity=".15"/>
         <path d="M8 16 L14 10 L20 16 L14 22 Z" stroke="#7C6EFA" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
@@ -279,42 +420,72 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
     </a>
   </header>
 
-  <!-- SCREENSHOT GRID -->
+  <!-- PROJECT GRID -->
   <main>
     <div class="sc-grid">
       {projects.map((project, i) => (
         <a
           href={`/work/${project.slug}`}
-          class="sc-tile"
+          class="sc-card"
           aria-label={`${project.name} — ${project.category}`}
         >
-          {project.thumbnail ? (
-            <img
-              src={project.thumbnail}
-              alt={`${project.name} screenshot`}
-              loading={i < 6 ? 'eager' : 'lazy'}
-            />
-          ) : (
-            <div class="sc-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="32" height="32" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M3 9h18M9 21V9"/>
-              </svg>
-              {project.name}
-            </div>
-          )}
+          <!-- Mockup stage -->
+          <div class="sc-stage">
 
-          <div class="sc-overlay" aria-hidden="true">
-            <div class="sc-overlay-cat">{project.category}</div>
-            <div class="sc-overlay-name">
-              {project.name}
-              <span class="sc-overlay-arrow">
-                <svg viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
-                </svg>
-              </span>
+            <!-- Laptop -->
+            <div class="sc-laptop">
+              <div class="laptop-lid">
+                <div class="laptop-screen">
+                  {project.thumbnail ? (
+                    <img
+                      src={project.thumbnail}
+                      alt={`${project.name} desktop screenshot`}
+                      loading={i < 4 ? 'eager' : 'lazy'}
+                    />
+                  ) : (
+                    <div class="laptop-screen-placeholder">No screenshot</div>
+                  )}
+                </div>
+              </div>
+              <div class="laptop-hinge"></div>
+              <div class="laptop-base"></div>
+              <div class="laptop-feet"></div>
             </div>
+
+            <!-- Phone -->
+            <div class="sc-phone">
+              <div class="phone-body">
+                <div class="phone-island"></div>
+                <div class="phone-screen">
+                  {project.mobileScreenshots?.[0] ? (
+                    <img
+                      src={project.mobileScreenshots[0]}
+                      alt={`${project.name} mobile screenshot`}
+                      loading={i < 4 ? 'eager' : 'lazy'}
+                    />
+                  ) : (
+                    <div class="phone-screen-placeholder"></div>
+                  )}
+                </div>
+                <div class="phone-home"></div>
+              </div>
+            </div>
+
           </div>
+
+          <!-- Card info -->
+          <div class="sc-info">
+            <div class="sc-info-label">
+              <span class="sc-info-cat">{project.category}</span>
+              <span class="sc-info-name">{project.name}</span>
+            </div>
+            <span class="sc-info-arrow" aria-hidden="true">
+              <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 10.5L10.5 2.5M10.5 2.5H4.5M10.5 2.5V8.5"/>
+              </svg>
+            </span>
+          </div>
+
         </a>
       ))}
     </div>
