@@ -26,6 +26,11 @@ const SITES = [
     desktop: 'budgetfleet-desktop.webp',
     mobile: 'budgetfleet-mobile.webp',
   },
+  {
+    url: 'https://bakebyc.traha.app',
+    desktop: 'bakebyc-desktop.webp',
+    mobile: 'bakebyc-mobile.webp',
+  },
 ];
 
 async function capture() {
