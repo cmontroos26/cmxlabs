@@ -1,0 +1,333 @@
+---
+import { getPublishedProjects } from '../data/projects.js';
+
+const projects = getPublishedProjects();
+const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMX Labs — Portfolio Showcase</title>
+  <meta name="description" content="Digital products, platforms, and websites designed and built by CMX Labs — a product studio based in Curaçao." />
+  <link rel="canonical" href={canonicalURL} />
+  <meta name="theme-color" content="#07070C" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/cmxlabs-favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content="CMX Labs — Portfolio Showcase" />
+  <meta property="og:description" content="Digital products, platforms, and websites designed and built by CMX Labs." />
+  <meta property="og:image" content="https://www.cmxlabs.io/assets/og-cmxlabs.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #07070C;
+      --bg-1:   #0D0D18;
+      --purple: #7C6EFA;
+      --t1:     rgba(255,255,255,0.95);
+      --t2:     rgba(255,255,255,0.55);
+      --t3:     rgba(255,255,255,0.28);
+      --bd:     rgba(255,255,255,0.08);
+      --ease-out: cubic-bezier(0.16,1,0.3,1);
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--t1);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── TOP BAR ── */
+    .sc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 24px;
+      height: 56px;
+      background: rgba(7,7,12,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .sc-bar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--t1);
+    }
+
+    .sc-bar-brand svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .sc-bar-count {
+      font-size: .75rem;
+      color: var(--t3);
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+
+    .sc-bar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 100px;
+      background: var(--purple);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      transition: opacity .2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sc-bar-cta:hover { opacity: .85; }
+
+    /* ── GRID ── */
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .sc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .sc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── TILE ── */
+    .sc-tile {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--bg-1);
+      display: block;
+      cursor: pointer;
+    }
+
+    .sc-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .5s var(--ease-out);
+      will-change: transform;
+    }
+
+    .sc-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Overlay */
+    .sc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(7,7,12,.92) 0%,
+        rgba(7,7,12,.4)  45%,
+        transparent      100%
+      );
+      opacity: 0;
+      transition: opacity .3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      gap: 4px;
+    }
+
+    .sc-tile:hover .sc-overlay {
+      opacity: 1;
+    }
+
+    .sc-overlay-cat {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .sc-overlay-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--t1);
+      letter-spacing: -.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sc-overlay-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transform: translateY(4px);
+      transition: transform .3s var(--ease-out);
+    }
+
+    .sc-tile:hover .sc-overlay-arrow {
+      transform: translateY(0);
+    }
+
+    .sc-overlay-arrow svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Placeholder for missing thumbnail */
+    .sc-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--t3);
+      font-size: .8rem;
+    }
+
+    /* ── FOOTER ── */
+    .sc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 28px 24px;
+      border-top: 1px solid var(--bd);
+      font-size: .75rem;
+      color: var(--t3);
+      flex-wrap: wrap;
+    }
+
+    .sc-footer a {
+      color: var(--t2);
+      transition: color .2s;
+    }
+    .sc-footer a:hover { color: var(--t1); }
+
+    .sc-footer-dot { opacity: .3; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="sc-bar">
+    <a href="https://www.cmxlabs.io" class="sc-bar-brand" aria-label="CMX Labs home">
+      <!-- CMX Labs icon -->
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#7C6EFA" fill-opacity=".15"/>
+        <path d="M8 16 L14 10 L20 16 L14 22 Z" stroke="#7C6EFA" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <path d="M16 16 L22 10 L28 16 L22 22 Z" stroke="#2DD4BF" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+      </svg>
+      CMX Labs
+    </a>
+
+    <span class="sc-bar-count">{projects.length} projects</span>
+
+    <a href="https://www.cmxlabs.io/contact" class="sc-bar-cta">
+      Start a project &rarr;
+    </a>
+  </header>
+
+  <!-- SCREENSHOT GRID -->
+  <main>
+    <div class="sc-grid">
+      {projects.map((project, i) => (
+        <a
+          href={`/work/${project.slug}`}
+          class="sc-tile"
+          aria-label={`${project.name} — ${project.category}`}
+        >
+          {project.thumbnail ? (
+            <img
+              src={project.thumbnail}
+              alt={`${project.name} screenshot`}
+              loading={i < 6 ? 'eager' : 'lazy'}
+            />
+          ) : (
+            <div class="sc-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="32" height="32" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+              {project.name}
+            </div>
+          )}
+
+          <div class="sc-overlay" aria-hidden="true">
+            <div class="sc-overlay-cat">{project.category}</div>
+            <div class="sc-overlay-name">
+              {project.name}
+              <span class="sc-overlay-arrow">
+                <svg viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sc-footer">
+    <a href="https://www.cmxlabs.io">cmxlabs.io</a>
+    <span class="sc-footer-dot">·</span>
+    <span>Willemstad, Curaçao</span>
+    <span class="sc-footer-dot">·</span>
+    <a href="https://www.cmxlabs.io/contact">Start a project</a>
+  </footer>
+
+</body>
+</html>
