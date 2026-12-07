@@ -64,56 +64,57 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
     img { display: block; max-width: 100%; }
     a   { color: inherit; text-decoration: none; }
 
-    /* ─── TOP BAR ─────────────────────────────────────── */
-    .sc-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    /* ─── HEADER ──────────────────────────────────────── */
+    .sc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 0 24px;
-      height: 56px;
-      background: rgba(7,7,12,0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      gap: 24px;
+      padding: 32px 40px;
       border-bottom: 1px solid var(--bd);
     }
 
-    .sc-bar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: .85rem;
-      font-weight: 700;
-      letter-spacing: -.01em;
-      color: var(--t1);
+    .sc-header-logo img {
+      height: 72px;
+      width: auto;
+      display: block;
     }
 
-    .sc-bar-brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .sc-header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
 
     .sc-bar-count {
-      font-size: .75rem;
+      font-size: .78rem;
       color: var(--t3);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .sc-bar-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 16px;
+      padding: 10px 22px;
       border-radius: 100px;
       background: var(--purple);
       color: #fff;
-      font-size: .78rem;
+      font-size: .85rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
       transition: opacity .2s;
     }
     .sc-bar-cta:hover { opacity: .85; }
+
+    @media (max-width: 600px) {
+      .sc-header { padding: 24px 20px; }
+      .sc-header-logo img { height: 48px; }
+      .sc-bar-count { display: none; }
+    }
 
     /* ─── GRID ────────────────────────────────────────── */
     .sc-grid {
@@ -402,22 +403,18 @@ const canonicalURL = new URL('/showcase', 'https://www.cmxlabs.io');
 </head>
 <body>
 
-  <!-- TOP BAR -->
-  <header class="sc-bar">
-    <a href="https://www.cmxlabs.io" class="sc-bar-brand" aria-label="CMX Labs home">
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#7C6EFA" fill-opacity=".15"/>
-        <path d="M8 16 L14 10 L20 16 L14 22 Z" stroke="#7C6EFA" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <path d="M16 16 L22 10 L28 16 L22 22 Z" stroke="#2DD4BF" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-      </svg>
-      CMX Labs
+  <!-- HEADER -->
+  <header class="sc-header">
+    <a href="https://www.cmxlabs.io" class="sc-header-logo" aria-label="CMX Labs home">
+      <img src="/assets/cmxlabs-logo-dark.svg" alt="CMX Labs — Where ideas meet execution." />
     </a>
 
-    <span class="sc-bar-count">{projects.length} projects</span>
-
-    <a href="https://www.cmxlabs.io/contact" class="sc-bar-cta">
-      Start a project &rarr;
-    </a>
+    <div class="sc-header-right">
+      <span class="sc-bar-count">{projects.length} projects</span>
+      <a href="https://www.cmxlabs.io/contact" class="sc-bar-cta">
+        Start a project &rarr;
+      </a>
+    </div>
   </header>
 
   <!-- PROJECT GRID -->
