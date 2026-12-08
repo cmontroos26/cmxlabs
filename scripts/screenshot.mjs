@@ -31,6 +31,11 @@ const SITES = [
     desktop: 'bakebyc-desktop.webp',
     mobile: 'bakebyc-mobile.webp',
   },
+  {
+    url: 'https://mivo.traha.app',
+    desktop: 'mivo-desktop.webp',
+    mobile: 'mivo-mobile.webp',
+  },
 ];
 
 async function capture() {
