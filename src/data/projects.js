@@ -332,7 +332,7 @@ export const projects = [
     role: 'Design & Full-Stack Development',
     year: 2026,
     status: 'published',
-    featured: false,
+    featured: true,
     liveUrl: 'https://mivo.traha.app',
     appStoreUrl: null,
     playStoreUrl: null,
