@@ -14,7 +14,7 @@ export const projects = [
     id: 'court-radar',
     slug: 'court-radar',
     name: 'Court-Radar',
-    clientName: 'Court Radar',
+    clientName: 'Radar Labs',
     tagline: 'Find and book padel courts across Curaçao.',
     shortDesc:
       'A padel court aggregator for Curaçao bringing all 6 clubs and 25+ courts into one platform, with real-time availability, one-tap booking, and a Find Players feature.',
