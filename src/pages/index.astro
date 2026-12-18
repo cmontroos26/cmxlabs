@@ -121,19 +121,19 @@ const row2 = [...shifted, ...shifted];
 
   <!-- CLIENT TICKER -->
   <div class="client-ticker-wrap">
-    <div class="container">
-      <div class="client-ticker-label sr">
+    <div class="marquee-strip" aria-label="Clients who trust CMX Labs">
+      <div class="marquee-pin">
         <span class="section-label">Trusted by</span>
       </div>
-    </div>
-    <div class="marquee-strip" aria-label="Clients who trust CMX Labs">
-      <div class="marquee-track">
-        {[...allProjects, ...allProjects].map((p, i) => (
-          <>
-            <span>{p.clientName ?? p.name}</span>
-            <span class="mq-sep" aria-hidden="true">·</span>
-          </>
-        ))}
+      <div class="marquee-overflow">
+        <div class="marquee-track">
+          {[...allProjects, ...allProjects].map((p) => (
+            <>
+              <span>{p.clientName ?? p.name}</span>
+              <span class="mq-sep" aria-hidden="true">·</span>
+            </>
+          ))}
+        </div>
       </div>
     </div>
   </div>

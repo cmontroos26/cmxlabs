@@ -494,24 +494,38 @@ button { font-family: inherit; }
 .client-ticker-wrap {
   position: relative; z-index: 1;
 }
-.client-ticker-label {
-  display: flex; justify-content: center;
-  padding: 0 0 20px;
-}
 
 .marquee-strip {
   position: relative; z-index: 1;
   background: rgba(7,7,12,0.92);
   border-top: 1px solid var(--bd);
   border-bottom: 1px solid var(--bd);
-  overflow: hidden; padding: 15px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  display: flex; align-items: stretch;
 }
 @media (prefers-reduced-motion: reduce) { .marquee-strip { display: none; } }
+
+/* Pinned "Trusted by" label — left side of the bar */
+.marquee-pin {
+  flex-shrink: 0;
+  display: flex; align-items: center;
+  padding: 14px 28px;
+  border-right: 1px solid var(--bd);
+  white-space: nowrap;
+}
+.marquee-pin .section-label {
+  font-size: .68rem; letter-spacing: .14em;
+}
+
+/* Scrolling names — right side */
+.marquee-overflow {
+  flex: 1; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
 .marquee-track {
   display: flex; align-items: center; gap: 28px;
   width: max-content;
+  padding: 14px 0;
   animation: marquee-scroll 36s linear infinite;
 }
 .marquee-track span { font-size: .78rem; font-weight: 600; color: var(--t2); white-space: nowrap; letter-spacing: .02em; }
