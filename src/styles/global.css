@@ -335,15 +335,17 @@ button { font-family: inherit; }
   position: relative; z-index: 2;
   padding-top: 60px; padding-bottom: 72px;
   display: grid;
-  grid-template-columns: 1fr 460px;
-  align-items: center;
+  grid-template-columns: 1fr 520px;
+  align-items: stretch;
   gap: 64px;
 }
 .hero-left {
   display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center;
 }
 .hero-right {
   position: relative;
+  display: flex; flex-direction: column;
 }
 
 .hero-eyebrow {
@@ -412,7 +414,8 @@ button { font-family: inherit; }
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  height: 600px;
+  flex: 1;
+  min-height: 500px;
   animation: fade-in .9s .6s var(--ease-out) both;
   box-shadow:
     0 0 0 1px rgba(124,110,250,0.12),
@@ -443,17 +446,18 @@ button { font-family: inherit; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,0.09);
+  border-left: 2px solid var(--teal);
   border-radius: 14px;
   padding: 14px 18px;
-  display: flex; flex-direction: column; gap: 3px;
+  display: flex; flex-direction: column; gap: 4px;
   z-index: 3;
 }
 .hft-name {
-  font-size: .95rem; font-weight: 700;
+  font-size: 1rem; font-weight: 700;
   color: var(--t1); letter-spacing: -.01em;
 }
 .hft-role {
-  font-size: .75rem; color: var(--t2);
+  font-size: .8rem; color: var(--t2);
   letter-spacing: .02em;
 }
 
@@ -467,8 +471,10 @@ button { font-family: inherit; }
   .hero-left { align-items: center; }
   .hero-ctas { justify-content: center; }
   .hero-h1 { font-size: clamp(2.6rem, 8vw, 4rem); }
+  .hero-right { flex-direction: column; }
   .hero-photo-wrap {
-    height: 420px;
+    flex: none;
+    height: 440px;
     border-radius: 20px;
   }
   .hero-photo-wrap::after {
@@ -477,7 +483,7 @@ button { font-family: inherit; }
 }
 @media (max-width: 480px) {
   .hero-photo-wrap {
-    height: 360px;
+    height: 380px;
     border-radius: 16px;
   }
   .hero-founder-tag { bottom: 14px; left: 14px; right: 14px; }
