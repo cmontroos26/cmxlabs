@@ -119,29 +119,23 @@ const row2 = [...shifted, ...shifted];
     </div>
   </section>
 
-  <!-- WHAT WE BUILD MARQUEE -->
-  <div class="marquee-strip" aria-label="What we build">
-    <div class="marquee-track">
-      <span>Business Websites</span><span class="mq-sep">·</span>
-      <span>Mobile Apps</span><span class="mq-sep">·</span>
-      <span>E-commerce Stores</span><span class="mq-sep">·</span>
-      <span>Booking Systems</span><span class="mq-sep">·</span>
-      <span>Customer Portals</span><span class="mq-sep">·</span>
-      <span>Workflow Automation</span><span class="mq-sep">·</span>
-      <span>SaaS Platforms</span><span class="mq-sep">·</span>
-      <span>Web Dashboards</span><span class="mq-sep">·</span>
-      <span>API Integrations</span><span class="mq-sep">·</span>
-      <span>UI&nbsp;/&nbsp;UX Design</span><span class="mq-sep">·</span>
-      <span>Business Websites</span><span class="mq-sep">·</span>
-      <span>Mobile Apps</span><span class="mq-sep">·</span>
-      <span>E-commerce Stores</span><span class="mq-sep">·</span>
-      <span>Booking Systems</span><span class="mq-sep">·</span>
-      <span>Customer Portals</span><span class="mq-sep">·</span>
-      <span>Workflow Automation</span><span class="mq-sep">·</span>
-      <span>SaaS Platforms</span><span class="mq-sep">·</span>
-      <span>Web Dashboards</span><span class="mq-sep">·</span>
-      <span>API Integrations</span><span class="mq-sep">·</span>
-      <span>UI&nbsp;/&nbsp;UX Design</span><span class="mq-sep">·</span>
+  <!-- CLIENT TICKER -->
+  <div class="client-ticker-wrap">
+    <div class="container">
+      <div class="client-ticker-label sr">
+        <span class="section-label">Trusted by</span>
+        <span class="client-ticker-count">{count} business{count !== 1 ? 'es' : ''} &mdash; and counting</span>
+      </div>
+    </div>
+    <div class="marquee-strip" aria-label="Clients who trust CMX Labs">
+      <div class="marquee-track">
+        {[...allProjects, ...allProjects].map((p, i) => (
+          <>
+            <span>{p.clientName ?? p.name}</span>
+            <span class="mq-sep" aria-hidden="true">·</span>
+          </>
+        ))}
+      </div>
     </div>
   </div>
 
