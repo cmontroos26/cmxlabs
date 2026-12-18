@@ -739,7 +739,7 @@ button { font-family: inherit; }
 
 /* ─── CMX SECTION ────────────────────────────────────────── */
 .cmx-section {
-  padding: 180px 0;
+  padding: 100px 0 200px;
   position: relative; z-index: 1;
   background-image: url('/assets/founder-working.webp');
   background-size: cover;
@@ -759,7 +759,10 @@ button { font-family: inherit; }
   );
   z-index: 0;
 }
-.fc-header { margin-bottom: 56px; position: relative; z-index: 2; }
+.fc-header { margin-bottom: 40px; position: relative; z-index: 2; }
+.cmx-section .section-label {
+  text-shadow: 0 1px 12px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.6);
+}
 .cmx-cols {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -772,12 +775,12 @@ button { font-family: inherit; }
   -webkit-backdrop-filter: blur(20px);
 }
 .cmx-col {
-  background: rgba(7,7,12,0.78);
+  background: rgba(7,7,12,0.86);
   padding: 44px 36px;
   display: flex; flex-direction: column; gap: 12px;
   transition: background .3s; position: relative;
 }
-.cmx-col:hover { background: rgba(7,7,12,0.60); }
+.cmx-col:hover { background: rgba(7,7,12,0.70); }
 .cmx-letter {
   font-size: 3.5rem; font-weight: 900; letter-spacing: -.04em;
   background: linear-gradient(135deg, var(--purple-lite) 0%, var(--purple) 100%);
