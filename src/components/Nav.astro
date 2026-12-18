@@ -30,7 +30,7 @@ function isActive(path: string) {
 
     <ul class="nav-links" id="navLinks" role="list">
       <li>
-        <a href="/work" class={`nav-link ${isActive('/work') ? 'active' : ''}`}>
+        <a href="/showcase" class={`nav-link ${isActive('/showcase') ? 'active' : ''}`}>
           Work
         </a>
       </li>
@@ -40,19 +40,19 @@ function isActive(path: string) {
         </a>
       </li>
       <li>
-        <a href="/about" class={`nav-link ${isActive('/about') ? 'active' : ''}`}>
+        <a href="/#about" class="nav-link">
           About
         </a>
       </li>
       <li>
-        <a href="/contact" class={`nav-link ${isActive('/contact') ? 'active' : ''}`}>
+        <a href="/#contact" class="nav-link">
           Contact
         </a>
       </li>
 
       <!-- Mobile-only CTA -->
       <li class="nav-mobile-cta">
-        <a href="/contact" class="btn btn-primary btn-lg">Start a project &rarr;</a>
+        <a href="/#contact" class="btn btn-primary btn-lg">Start a project &rarr;</a>
       </li>
 
       <!-- Mobile menu footer info -->
@@ -65,7 +65,7 @@ function isActive(path: string) {
       </li>
     </ul>
 
-    <a href="/contact" class="btn btn-nav-cta nav-cta">Start a project</a>
+    <a href="/#contact" class="btn btn-nav-cta nav-cta">Start a project</a>
 
     <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
       <span></span>

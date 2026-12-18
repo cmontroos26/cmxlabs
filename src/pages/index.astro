@@ -47,8 +47,8 @@ const row2 = [...shifted, ...shifted];
         </p>
 
         <div class="hero-ctas">
-          <a href="/contact" class="btn btn-primary btn-xl btn-magnetic">Start a project &rarr;</a>
-          <a href="/work"    class="btn btn-ghost  btn-xl">Explore our work</a>
+          <a href="/#contact" class="btn btn-primary btn-xl btn-magnetic">Start a project &rarr;</a>
+          <a href="/showcase" class="btn btn-ghost  btn-xl">Explore our work</a>
         </div>
       </div>
 
@@ -148,7 +148,7 @@ const row2 = [...shifted, ...shifted];
             <div class="section-label">Selected Work &nbsp;&middot;&nbsp; {count} project{count !== 1 ? 's' : ''}</div>
             <h2 class="section-title" id="fw-title">Products we&rsquo;ve built.</h2>
           </div>
-          <a href="/work" class="view-all-link">
+          <a href="/showcase" class="view-all-link">
             Explore all &rarr;
           </a>
         </div>
@@ -157,7 +157,7 @@ const row2 = [...shifted, ...shifted];
         <div class="fw-filmstrip-wrap">
           <div class="fw-filmstrip fw-filmstrip-left">
             {row1.map((p, i) => (
-              <a href={`/work/${p.slug}`} class="fw-film-card" aria-label={`View ${p.name}`} tabindex={i >= count ? -1 : 0}>
+              <a href={`/showcase/${p.slug}`} class="fw-film-card" aria-label={`View ${p.name}`} tabindex={i >= count ? -1 : 0}>
                 <div class="fw-film-img">
                   {p.thumbnail
                     ? <img src={p.thumbnail} alt={`${p.name} screenshot`} loading="eager" decoding="async" />
@@ -177,7 +177,7 @@ const row2 = [...shifted, ...shifted];
         <div class="fw-filmstrip-wrap" style="margin-top:12px;">
           <div class="fw-filmstrip fw-filmstrip-right">
             {row2.map((p, i) => (
-              <a href={`/work/${p.slug}`} class="fw-film-card" aria-label={`View ${p.name}`} tabindex={i >= count ? -1 : 0}>
+              <a href={`/showcase/${p.slug}`} class="fw-film-card" aria-label={`View ${p.name}`} tabindex={i >= count ? -1 : 0}>
                 <div class="fw-film-img">
                   {p.thumbnail
                     ? <img src={p.thumbnail} alt={`${p.name} screenshot`} loading="eager" decoding="async" />
@@ -281,60 +281,49 @@ const row2 = [...shifted, ...shifted];
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="section process-section" id="process" aria-labelledby="process-title">
+  <!-- ABOUT US -->
+  <section class="section about-home-section" id="about" aria-label="About CMX Labs">
     <div class="container">
       <div class="section-header sr">
-        <div class="section-label">How we work</div>
-        <h2 class="section-title" id="process-title">
-          Four steps.<br />One live product.
-        </h2>
-        <p class="section-intro">No fluff, no endless back-and-forth. We move fast and ship the real thing.</p>
+        <div class="section-label">About the studio</div>
+        <h2 class="section-title">The people behind<br />the products.</h2>
       </div>
 
-      <div class="process-steps">
-
-        <div class="process-step sr">
-          <div class="process-step-num">01</div>
-          <div class="process-icon process-icon-purple" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          </div>
-          <h3 class="process-step-title">Discover</h3>
-          <p class="process-step-desc">We dig into your idea, your users, and the problem worth solving. No assumptions. Just clarity on what to build and why.</p>
-          <div class="process-step-chips"><span>Research</span><span>Scoping</span><span>Strategy</span></div>
+      <div class="founder-card sr">
+        <div class="founder-photo">
+          <img
+            src="/assets/founder-about.webp"
+            alt="Clinton Montroos, Founder of CMX Labs"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-
-        <div class="process-step sr">
-          <div class="process-step-num">02</div>
-          <div class="process-icon process-icon-teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <div class="founder-content">
+          <div class="founder-role">Founder &amp; Lead Developer</div>
+          <h3 class="founder-name">Clinton Montroos</h3>
+          <p class="founder-bio">
+            I&rsquo;m Clinton &mdash; founder and lead developer at CMX Labs. I design, build, and ship digital products for businesses that need real results, fast. Strategy, design, and engineering all in-house, all in one conversation.
+          </p>
+          <p class="founder-bio">
+            When you work with CMX Labs, you work with me directly. No account managers. No handoffs. Every project I take on carries my name &mdash; and I make sure it&rsquo;s right.
+          </p>
+          <div class="about-home-stats">
+            <div class="ahs-item">
+              <span class="ahs-n">4+</span>
+              <span class="ahs-l">Products shipped</span>
+            </div>
+            <div class="ahs-item">
+              <span class="ahs-n">100%</span>
+              <span class="ahs-l">In-house team</span>
+            </div>
+            <div class="ahs-item">
+              <span class="ahs-n">0</span>
+              <span class="ahs-l">Handoff gaps</span>
+            </div>
           </div>
-          <h3 class="process-step-title">Design</h3>
-          <p class="process-step-desc">Wireframes to high-fidelity UI. We design for real users: clean, functional, and aligned with your brand from day one.</p>
-          <div class="process-step-chips"><span>Wireframes</span><span>UI&nbsp;/&nbsp;UX</span><span>Prototypes</span></div>
         </div>
-
-        <div class="process-step sr">
-          <div class="process-step-num">03</div>
-          <div class="process-icon process-icon-orange" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          </div>
-          <h3 class="process-step-title">Build</h3>
-          <p class="process-step-desc">Modern stack, clean code, no shortcuts. We build fast, test as we go, and keep you in the loop at every milestone.</p>
-          <div class="process-step-chips"><span>Development</span><span>Testing</span><span>Iteration</span></div>
-        </div>
-
-        <div class="process-step sr">
-          <div class="process-step-num">04</div>
-          <div class="process-icon process-icon-launch" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-          </div>
-          <h3 class="process-step-title">Launch</h3>
-          <p class="process-step-desc">We deploy, monitor, and hand over a product that works. Launch is not the end. It&rsquo;s where the real work starts.</p>
-          <div class="process-step-chips"><span>Deploy</span><span>Monitor</span><span>Support</span></div>
-        </div>
-
       </div>
+
     </div>
   </section>
 
@@ -348,8 +337,8 @@ const row2 = [...shifted, ...shifted];
           Whether you&rsquo;re launching something new or transforming an existing business, let&rsquo;s turn your vision into a digital product that works.
         </p>
         <div class="final-cta-btns">
-          <a href="/contact" class="btn btn-primary btn-xl btn-magnetic">Let&rsquo;s build your project &rarr;</a>
-          <a href="/work"    class="btn btn-ghost btn-xl">See our work</a>
+          <a href="/#contact" class="btn btn-primary btn-xl btn-magnetic">Let&rsquo;s build your project &rarr;</a>
+          <a href="/showcase" class="btn btn-ghost btn-xl">See our work</a>
         </div>
       </div>
     </div>
@@ -391,32 +380,52 @@ const row2 = [...shifted, ...shifted];
         </div>
 
         <div class="contact-right sr">
-          <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+          <form class="contact-form" id="contactForm" novalidate aria-label="Project inquiry form">
+
             <div class="form-row">
               <div class="form-group">
-                <label for="name">Your name</label>
-                <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name" />
+                <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your name" required autocomplete="name" />
               </div>
               <div class="form-group">
-                <label for="email">Email address</label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+                <label for="company">Company name</label>
+                <input type="text" id="company" name="company" placeholder="Your company (optional)" autocomplete="organization" />
               </div>
             </div>
-            <div class="form-group">
-              <label for="subject">What are you building?</label>
-              <input type="text" id="subject" name="subject" placeholder="e.g. A booking platform for my business" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900 (optional)" autocomplete="tel" />
+              </div>
             </div>
+
             <div class="form-group">
-              <label for="message">Tell us more</label>
-              <textarea id="message" name="message" rows="5" placeholder="Describe your project or idea..." required></textarea>
+              <label for="message">Project description <span aria-hidden="true">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                placeholder="Tell us about your project: what are you building, who is it for, and what problem does it solve?"
+                required
+              ></textarea>
             </div>
+
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
             <button type="submit" class="btn btn-primary btn-lg btn-full btn-magnetic" id="submitBtn">
-              Send message &rarr;
+              Send project brief &rarr;
             </button>
             <div class="form-success" role="alert" aria-live="polite">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Message sent. We&rsquo;ll be in touch soon.
+              Message sent. We&rsquo;ll be in touch within 24 hours.
             </div>
+
           </form>
         </div>
 

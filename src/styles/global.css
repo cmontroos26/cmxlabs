@@ -1548,11 +1548,49 @@ button { font-family: inherit; }
 .founder-role { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-mid); }
 .founder-bio  { font-size: .95rem; color: var(--t2); line-height: 1.8; }
 
+.about-home-stats {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--bd);
+  margin-top: 8px;
+}
+.ahs-item { display: flex; flex-direction: column; gap: 4px; }
+.ahs-n { font-size: 1.75rem; font-weight: 800; letter-spacing: -.04em; color: var(--t1); line-height: 1; }
+.ahs-l { font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--t3); }
+
 @media (max-width: 860px) {
   .about-intro-grid { grid-template-columns: 1fr; gap: 48px; }
   .founder-card { grid-template-columns: 1fr; }
   .founder-photo { min-height: 420px; }
   .founder-content { padding: 36px 32px; }
+  .about-home-stats { gap: 24px; }
+}
+
+/* ─── SHOWCASE FLOATING PILL ─────────────────────────────── */
+.showcase-site-pill {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 999;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: rgba(18, 18, 28, 0.88);
+  border: 1px solid rgba(175, 169, 236, 0.25);
+  border-radius: 100px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+  color: var(--t1);
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,.4);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.showcase-site-pill:hover {
+  background: rgba(127, 119, 221, 0.18);
+  border-color: rgba(175, 169, 236, 0.5);
+  transform: translateY(-2px);
+}
+@media (max-width: 600px) {
+  .showcase-site-pill { bottom: 20px; right: 16px; padding: 9px 14px; font-size: .78rem; }
 }
 
 /* ─── SERVICES PAGE ──────────────────────────────────────── */

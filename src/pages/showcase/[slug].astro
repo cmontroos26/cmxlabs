@@ -13,7 +13,7 @@ const { slug } = Astro.params;
 const project = getProjectBySlug(slug);
 
 if (!project) {
-  return Astro.redirect('/work');
+  return Astro.redirect('/showcase');
 }
 
 const { prev, next } = getAdjacentProjects(slug);
@@ -24,6 +24,12 @@ const { prev, next } = getAdjacentProjects(slug);
   description={project.seo.description}
   ogImage={project.thumbnail ?? undefined}
 >
+
+  <!-- FLOATING SITE PILL -->
+  <a href="/" class="showcase-site-pill" aria-label="Visit the full CMX Labs website">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+    Visit cmxlabs.io
+  </a>
 
   <!-- CASE HERO -->
   <section class="case-hero" aria-label={`${project.name} case study`}>
@@ -51,7 +57,7 @@ const { prev, next } = getAdjacentProjects(slug);
                 View live project &rarr;
               </a>
             )}
-            <a href="/work" class="btn btn-ghost btn-lg">&larr; All work</a>
+            <a href="/showcase" class="btn btn-ghost btn-lg">&larr; All work</a>
           </div>
         </div>
 
@@ -215,14 +221,14 @@ const { prev, next } = getAdjacentProjects(slug);
     <div class="container">
       <div class="case-nav-grid">
         {prev && (
-          <a href={`/work/${prev.slug}`} class="case-nav-card">
+          <a href={`/showcase/${prev.slug}`} class="case-nav-card">
             <span class="case-nav-dir">&larr; Previous project</span>
             <span class="case-nav-name">{prev.name}</span>
             <span class="case-nav-cat">{prev.category}</span>
           </a>
         )}
         {next && (
-          <a href={`/work/${next.slug}`} class="case-nav-card" style={!prev ? 'grid-column: 2' : ''}>
+          <a href={`/showcase/${next.slug}`} class="case-nav-card" style={!prev ? 'grid-column: 2' : ''}>
             <span class="case-nav-dir">Next project &rarr;</span>
             <span class="case-nav-name">{next.name}</span>
             <span class="case-nav-cat">{next.category}</span>
@@ -242,8 +248,8 @@ const { prev, next } = getAdjacentProjects(slug);
           Let&rsquo;s talk about what you&rsquo;re building. We&rsquo;ll help you scope it, design it, and ship it.
         </p>
         <div class="final-cta-btns">
-          <a href="/contact" class="btn btn-primary btn-xl btn-magnetic">Start a project &rarr;</a>
-          <a href="/work" class="btn btn-ghost btn-xl">View all work</a>
+          <a href="/#contact" class="btn btn-primary btn-xl btn-magnetic">Start a project &rarr;</a>
+          <a href="/showcase" class="btn btn-ghost btn-xl">View all work</a>
         </div>
       </div>
     </div>
