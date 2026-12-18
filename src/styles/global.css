@@ -527,7 +527,7 @@ button { font-family: inherit; }
   position: relative; z-index: 1;
   background: rgba(7,7,12,0.86);
 }
-.section-header { margin-bottom: 64px; }
+.section-header { margin-bottom: 48px; }
 
 /* ─── FEATURED WORK (homepage) ───────────────────────────── */
 .featured-work {
