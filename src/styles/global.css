@@ -739,48 +739,45 @@ button { font-family: inherit; }
 
 /* ─── CMX SECTION ────────────────────────────────────────── */
 .cmx-section {
-  padding: var(--section-pad) 0;
+  padding: 180px 0;
   position: relative; z-index: 1;
   background-image: url('/assets/founder-working.webp');
   background-size: cover;
   background-position: center 35%;
   background-attachment: fixed;
 }
-/* Dark overlay for legibility */
+/* Vignette: dark only at top/bottom edges — keeps label readable, image crisp in middle */
 .cmx-section::before {
   content: '';
   position: absolute; inset: 0;
-  background: rgba(7,7,12,0.82);
+  background: linear-gradient(
+    to bottom,
+    rgba(7,7,12,0.72) 0%,
+    rgba(7,7,12,0.08) 20%,
+    rgba(7,7,12,0.08) 80%,
+    rgba(7,7,12,0.72) 100%
+  );
   z-index: 0;
-}
-/* Purple-teal ambient glow — sits above overlay */
-.cmx-section::after {
-  content: '';
-  position: absolute;
-  width: 600px; height: 400px;
-  background: radial-gradient(circle, rgba(124,110,250,0.07) 0%, transparent 70%);
-  top: 50%; left: 50%; transform: translate(-50%,-50%);
-  pointer-events: none;
 }
 .fc-header { margin-bottom: 56px; position: relative; z-index: 2; }
 .cmx-cols {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--r-xl); overflow: hidden;
   position: relative; z-index: 2;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 .cmx-col {
-  background: rgba(10,10,22,0.55);
+  background: rgba(7,7,12,0.78);
   padding: 44px 36px;
   display: flex; flex-direction: column; gap: 12px;
   transition: background .3s; position: relative;
 }
-.cmx-col:hover { background: rgba(124,110,250,0.12); }
+.cmx-col:hover { background: rgba(7,7,12,0.60); }
 .cmx-letter {
   font-size: 3.5rem; font-weight: 900; letter-spacing: -.04em;
   background: linear-gradient(135deg, var(--purple-lite) 0%, var(--purple) 100%);
