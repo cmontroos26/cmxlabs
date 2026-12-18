@@ -369,7 +369,7 @@ button { font-family: inherit; }
 }
 
 .hero-h1 {
-  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-size: clamp(2.4rem, 4vw, 4.4rem);
   font-weight: 900;
   letter-spacing: -.05em;
   line-height: 1.03;
@@ -435,6 +435,28 @@ button { font-family: inherit; }
   pointer-events: none;
 }
 
+/* ─── HERO FOUNDER TAG ───────────────────────────────────── */
+.hero-founder-tag {
+  position: absolute;
+  bottom: 20px; left: 20px; right: 20px;
+  background: rgba(7,7,12,0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 3px;
+  z-index: 3;
+}
+.hft-name {
+  font-size: .95rem; font-weight: 700;
+  color: var(--t1); letter-spacing: -.01em;
+}
+.hft-role {
+  font-size: .75rem; color: var(--t2);
+  letter-spacing: .02em;
+}
+
 /* ─── HERO MOBILE ────────────────────────────────────────── */
 @media (max-width: 900px) {
   .hero-center {
@@ -444,11 +466,11 @@ button { font-family: inherit; }
   }
   .hero-left { align-items: center; }
   .hero-ctas { justify-content: center; }
+  .hero-h1 { font-size: clamp(2.6rem, 8vw, 4rem); }
   .hero-photo-wrap {
     height: 420px;
     border-radius: 20px;
   }
-  /* On mobile: no left-edge gradient needed, keep only bottom fade */
   .hero-photo-wrap::after {
     background: linear-gradient(to bottom, transparent 55%, rgba(7,7,12,0.7) 100%);
   }
@@ -458,6 +480,7 @@ button { font-family: inherit; }
     height: 360px;
     border-radius: 16px;
   }
+  .hero-founder-tag { bottom: 14px; left: 14px; right: 14px; }
 }
 
 /* ─── MARQUEE STRIP ──────────────────────────────────────── */
