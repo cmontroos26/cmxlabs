@@ -783,7 +783,6 @@ button { font-family: inherit; }
   );
   z-index: 0;
 }
-.cmx-photo-mobile { display: none; }
 .fc-header { margin-bottom: 40px; position: relative; z-index: 2; }
 .cmx-section .section-label {
   text-shadow: 0 1px 12px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.6);
@@ -1748,37 +1747,24 @@ button { font-family: inherit; }
 
 /* ── ≤900px ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* CMX section: replace fixed-bg parallax with inline photo strip on mobile */
+  /* CMX section: keep fixed background on mobile — works on Android Chrome,
+     degrades gracefully to scroll on iOS Safari (image still visible) */
   .cmx-section {
-    background-image: none;
-    background-attachment: scroll;
-    padding: 0 0 80px;
+    background-attachment: fixed;
+    background-position: 50% 25%;
+    padding: 100px 0 120px;
   }
-  .cmx-section::before { display: none; }
-  /* Photo strip element — full-width portrait, visible only on mobile */
-  .cmx-photo-mobile {
-    display: block;
-    width: 100%; height: 220px;
-    overflow: hidden; position: relative;
-  }
-  .cmx-photo-mobile img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: 50% 18%;
-    display: block;
-  }
-  .cmx-photo-mobile::after {
-    content: '';
-    position: absolute; inset: 0;
+  /* Lighter vignette so image shows clearly on mobile */
+  .cmx-section::before {
     background: linear-gradient(
       to bottom,
-      rgba(7,7,12,0.10) 0%,
-      rgba(7,7,12,0.20) 50%,
-      rgba(7,7,12,0.82) 85%,
-      rgba(7,7,12,0.96) 100%
+      rgba(7,7,12,0.88) 0%,
+      rgba(7,7,12,0.35) 22%,
+      rgba(7,7,12,0.18) 50%,
+      rgba(7,7,12,0.40) 78%,
+      rgba(7,7,12,0.88) 100%
     );
   }
-  .fc-header { padding-top: 24px; }
   .hero-bottom-fade { height: 100px; }
   /* Contact stacked gap */
   .contact-grid { gap: 36px; }
