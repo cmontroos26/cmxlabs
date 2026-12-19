@@ -834,10 +834,23 @@ button { font-family: inherit; }
   background: linear-gradient(135deg, var(--teal) 0%, #5CE8D8 100%);
   -webkit-background-clip: text; background-clip: text;
 }
-@media (max-width: 900px) { .cmx-cols { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  /* C / M / X in one row, Labs full-width below */
+  .cmx-cols { grid-template-columns: repeat(3, 1fr); }
+  .cmx-col-labs { grid-column: span 3; }
+  /* Compact C/M/X cards — hide desc, tighter padding */
+  .cmx-col:not(.cmx-col-labs) { padding: 22px 14px; gap: 8px; }
+  .cmx-col:not(.cmx-col-labs) .cmx-letter { font-size: 2rem; }
+  .cmx-col:not(.cmx-col-labs) .cmx-col-desc { display: none; }
+  /* Labs card: comfortable, full-width */
+  .cmx-col-labs { padding: 28px 24px; }
+}
 @media (max-width: 540px) {
-  /* Keep 2-col grid matching desktop style — cards are simple enough to work at ~170px */
-  .cmx-col { padding: 28px 16px; }
+  /* 3-col still; tighter for small phones */
+  .cmx-col:not(.cmx-col-labs) { padding: 16px 10px; }
+  .cmx-col:not(.cmx-col-labs) .cmx-letter { font-size: 1.7rem; }
+  .cmx-col:not(.cmx-col-labs) .cmx-col-chips span { font-size: .6rem; padding: 2px 7px; }
+  .cmx-col-labs { padding: 22px 18px; }
 }
 
 /* ─── SERVICES — BENTO GRID ──────────────────────────────── */
@@ -1881,6 +1894,16 @@ button { font-family: inherit; }
   /* Bento cards */
   .bento-card  { padding: 24px 20px; }
   .bento-title { font-size: 1.05rem; }
+  /* Services section: reduce padding and compact wide cards */
+  #services { padding: 52px 0; }
+  #services .section-header { margin-bottom: 20px; }
+  .bento-wide .bento-desc {
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .bento-wide .bento-chips { display: none; }
+  .bento-wide,
+  .bento-accent-card { padding: 22px 18px; }
 
   /* Founder */
   .founder-photo { min-height: 260px; }

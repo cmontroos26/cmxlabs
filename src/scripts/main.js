@@ -29,9 +29,9 @@
       requestAnimationFrame(animCursor);
     
   /* ----------------------------------------------------------
-     CMX SECTION — mobile parallax
-     background-attachment:fixed is broken on mobile browsers.
-     Move the .cmx-bg div with translateY on scroll instead.
+     CMX SECTION — mobile parallax via continuous rAF loop
+     scroll events are throttled on iOS during momentum scrolling,
+     so we use requestAnimationFrame to always read the live position.
   ---------------------------------------------------------- */
   (function () {
     if (!window.matchMedia('(max-width: 900px)').matches) return;
@@ -39,22 +39,16 @@
     const bg      = document.querySelector('.cmx-bg');
     if (!section || !bg) return;
 
-    let ticking = false;
-    function update() {
-      const rect = section.getBoundingClientRect();
-      const viewH = window.innerHeight;
-      // 0 = section just entering from bottom, 1 = section just leaving at top
+    function loop() {
+      const rect    = section.getBoundingClientRect();
+      const viewH   = window.innerHeight;
       const progress = 1 - (rect.top + rect.height) / (viewH + rect.height);
-      const p = Math.max(0, Math.min(1, progress));
-      // bg drifts ±35px relative to content (70px total range)
-      const offset = (p - 0.5) * -70;
-      bg.style.transform = 'translateY(' + offset + 'px) translateZ(0)';
-      ticking = false;
+      const p        = Math.max(0, Math.min(1, progress));
+      // bg drifts ±35px (70px total) slower than content = parallax feel
+      bg.style.transform = 'translateY(' + ((p - 0.5) * -70) + 'px) translateZ(0)';
+      requestAnimationFrame(loop);
     }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    update(); // set initial position
+    requestAnimationFrame(loop);
   })();
 
 })();
