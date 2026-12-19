@@ -486,9 +486,7 @@ button { font-family: inherit; }
     height: 440px;
     border-radius: 20px;
   }
-  .hero-photo-wrap::after {
-    background: linear-gradient(to bottom, transparent 65%, rgba(7,7,12,0.45) 100%);
-  }
+  .hero-photo-wrap::after { display: none; }
 }
 @media (max-width: 480px) {
   .hero-photo-wrap {
@@ -1855,8 +1853,8 @@ button { font-family: inherit; }
   .founder-photo    { min-height: 300px; }
   .founder-content  { padding: 28px 24px; gap: 10px; }
   .founder-name     { font-size: 1.3rem; }
-  .founder-bio      { font-size: .88rem; line-height: 1.65; }
-  .founder-bio:nth-of-type(n+2) { display: none; }
+  .founder-bio      { font-size: .8rem; line-height: 1.55; }
+  .founder-bio + .founder-bio { margin-top: 6px; }
   .ahs-n            { font-size: 1.35rem; }
   /* Force all 3 stats into one row with equal columns */
   .about-home-stats {
