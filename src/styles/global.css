@@ -1759,7 +1759,7 @@ button { font-family: inherit; }
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
   }
-  .hero-bottom-fade { height: 140px; }
+  .hero-bottom-fade { display: none; }
 
   /* CMX section: solid dark bg, cards above, clean image strip below */
   .cmx-section {
