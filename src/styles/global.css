@@ -783,6 +783,7 @@ button { font-family: inherit; }
   );
   z-index: 0;
 }
+.cmx-photo-mobile { display: none; }
 .fc-header { margin-bottom: 40px; position: relative; z-index: 2; }
 .cmx-section .section-label {
   text-shadow: 0 1px 12px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.6);
@@ -1218,7 +1219,12 @@ button { font-family: inherit; }
 }
 .form-success.on { opacity: 1; transform: none; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 56px; } }
-@media (max-width: 520px)  { .form-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px)  {
+  .form-row { grid-template-columns: 1fr; }
+  .contact-details { flex-direction: column; gap: 8px; }
+  .form-group input,
+  .form-group textarea { padding: 10px 14px; }
+}
 
 /* ─── PAGE HERO (inner pages) ────────────────────────────── */
 .page-hero {
@@ -1732,26 +1738,46 @@ button { font-family: inherit; }
 
 /* ── ≤900px ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* iOS Safari: background-attachment:fixed breaks completely */
+  /* CMX section: replace fixed-bg parallax with inline photo strip on mobile */
   .cmx-section {
+    background-image: none;
     background-attachment: scroll;
-    background-position: 50% 20%;
-    padding: 72px 0 80px;
+    padding: 0 0 80px;
   }
-  /* Lighten overlay on mobile so static image is still visible */
-  .cmx-section::before {
+  .cmx-section::before { display: none; }
+  /* Photo strip element — full-width portrait, visible only on mobile */
+  .cmx-photo-mobile {
+    display: block;
+    width: 100%; height: 220px;
+    overflow: hidden; position: relative;
+  }
+  .cmx-photo-mobile img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    display: block;
+  }
+  .cmx-photo-mobile::after {
+    content: '';
+    position: absolute; inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(7,7,12,0.88) 0%,
-      rgba(7,7,12,0.42) 20%,
-      rgba(7,7,12,0.22) 50%,
-      rgba(7,7,12,0.42) 80%,
-      rgba(7,7,12,0.85) 100%
+      rgba(7,7,12,0.10) 0%,
+      rgba(7,7,12,0.20) 50%,
+      rgba(7,7,12,0.82) 85%,
+      rgba(7,7,12,0.96) 100%
     );
   }
+  .fc-header { padding-top: 24px; }
   .hero-bottom-fade { height: 100px; }
   /* Contact stacked gap */
-  .contact-grid { gap: 48px; }
+  .contact-grid { gap: 36px; }
+  /* Compact contact info items on mobile */
+  .contact-details { flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
+  .contact-item { gap: 10px; font-size: .85rem; }
+  .ci-icon { width: 32px; height: 32px; }
+  .ci-icon svg { width: 14px; height: 14px; }
+  .contact-desc { margin-bottom: 20px; }
 }
 
 /* ── ≤767px ──────────────────────────────────────────────── */
