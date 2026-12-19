@@ -1755,11 +1755,9 @@ button { font-family: inherit; }
     -webkit-backdrop-filter: blur(10px) !important;
     background: rgba(7,7,12,0.45) !important;
   }
-  .hft-name, .hft-role {
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-  }
   .hero-bottom-fade { display: none; }
+  /* Instant scroll reveal on mobile — no opacity flash as elements enter viewport */
+  .sr { opacity: 1 !important; transition: none !important; }
 
   /* CMX section: solid dark bg, cards above, clean image strip below */
   .cmx-section {
@@ -1920,9 +1918,11 @@ button { font-family: inherit; }
   .showcase-nav-inner { padding: 0 16px; gap: 12px; }
 }
 
-/* ─── MAGNETIC + TILT (JS-driven) ───────────────────────── */
-.btn-magnetic { will-change: transform; }
-.tilt-card    { will-change: transform; transform-style: preserve-3d; }
+/* ─── MAGNETIC + TILT (JS-driven, desktop only) ─────────── */
+@media (pointer: fine) {
+  .btn-magnetic { will-change: transform; }
+  .tilt-card    { will-change: transform; transform-style: preserve-3d; }
+}
 
 /* ─── REDUCED MOTION ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

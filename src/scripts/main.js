@@ -194,6 +194,7 @@
 
     const isMobile = window.matchMedia('(pointer: coarse)').matches;
 
+    if (!isMobile) {
     pageCanvas.width  = window.innerWidth;
     pageCanvas.height = window.innerHeight;
 
@@ -324,6 +325,7 @@
       resizeCanvas2();
       requestAnimationFrame(drawRingFrame);
     }
+    } // end if (!isMobile)
   }
 
   /* ----------------------------------------------------------
