@@ -1226,7 +1226,6 @@ button { font-family: inherit; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 56px; } }
 @media (max-width: 520px)  {
   .form-row { grid-template-columns: 1fr; }
-  .contact-details { flex-direction: column; gap: 8px; }
   .form-group input,
   .form-group textarea { padding: 10px 14px; }
 }
@@ -1775,13 +1774,15 @@ button { font-family: inherit; }
   .cmx-col:hover { background: rgba(7,7,12,0.48); }
   .hero-bottom-fade { height: 100px; }
   /* Contact stacked gap */
-  .contact-grid { gap: 36px; }
-  /* Compact contact info items on mobile */
-  .contact-details { flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
-  .contact-item { gap: 10px; font-size: .85rem; }
-  .ci-icon { width: 32px; height: 32px; }
-  .ci-icon svg { width: 14px; height: 14px; }
-  .contact-desc { margin-bottom: 20px; }
+  .contact-grid { gap: 28px; }
+  /* Hide contact items on mobile — info is in the footer */
+  .contact-details { display: none; }
+  .contact-desc { margin-bottom: 14px; font-size: .88rem; }
+  /* Hide form labels — placeholders carry the info, labels add visual clutter */
+  .form-group label { display: none; }
+  .contact-form { gap: 10px; }
+  /* Shorter textarea on mobile */
+  .contact-form textarea { min-height: 100px; }
 }
 
 /* ── ≤767px ──────────────────────────────────────────────── */
