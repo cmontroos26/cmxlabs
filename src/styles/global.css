@@ -1761,15 +1761,21 @@ button { font-family: inherit; }
 
 /* ── ≤900px ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* Founder tag: visible but crisp — solid bg, no backdrop-filter blur */
+  /* Founder tag: no dark box — text floats clean over the photo */
   .hero-founder-tag {
     display: flex;
+    background: transparent !important;
+    border: none !important;
+    border-left: none !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(7,7,12,0.88) !important;
-    -webkit-font-smoothing: antialiased;
-    transform: translateZ(0);
-    isolation: isolate;
+  }
+  .hft-name {
+    text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 2px 20px rgba(0,0,0,0.6);
+  }
+  .hft-role {
+    text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 2px 16px rgba(0,0,0,0.5);
   }
   .hero-bottom-fade { height: 140px; }
 
