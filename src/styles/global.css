@@ -926,37 +926,27 @@ button { font-family: inherit; }
   .bento-accent-card { grid-column: span 1; }
 }
 @media (max-width: 540px) {
-  /* 2-column hybrid: wide/accent cards stay full-width, small cards go 2-per-row */
-  .bento-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .bento-wide  { grid-column: span 2; }
+  /* Icon + title only — uniform 2-col grid, ~50% shorter than before */
+  .bento-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  /* All service cards same width — no spanning */
+  .bento-wide { grid-column: span 1; }
+  /* Our Stack stays full-width — acts as visual divider between service rows */
   .bento-accent-card { grid-column: span 2; }
-  /* Full-width cards keep comfortable padding */
-  .bento-wide,
-  .bento-accent-card { padding: 28px 24px; }
-  /* Compact 2-col cards */
-  .bento-card:not(.bento-wide):not(.bento-accent-card) {
-    padding: 20px 14px; gap: 10px;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-num {
-    font-size: .6rem;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-icon {
-    width: 34px; height: 34px; border-radius: 9px;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-icon svg {
-    width: 16px; height: 16px;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-title {
-    font-size: .88rem; letter-spacing: -.01em;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-desc {
-    font-size: .78rem; line-height: 1.55;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-chips {
-    display: none;
-  }
+  /* Uniform compact card */
+  .bento-card { padding: 18px 14px; gap: 10px; min-height: 0; }
+  /* Hide everything except icon and title */
+  .bento-num   { display: none; }
+  .bento-desc  { display: none; }
+  .bento-chips { display: none; }
+  /* Compact icon */
+  .bento-icon { width: 32px; height: 32px; border-radius: 8px; }
+  .bento-icon svg { width: 15px; height: 15px; }
+  /* Title sizing */
+  .bento-title { font-size: .88rem; }
+  /* Accent card: keep chips as content, compact */
+  .bento-accent-card { padding: 16px 18px; gap: 10px; }
+  .bento-accent-footer { display: none; }
+  .bento-stack-chips span { font-size: .68rem; padding: 3px 8px; }
 }
 
 /* ─── PILLARS ────────────────────────────────────────────── */
@@ -1904,19 +1894,9 @@ button { font-family: inherit; }
   .cmx-col   { padding: 28px 20px; }
   .cmx-letter { font-size: 2.4rem; }
 
-  /* Bento cards */
-  .bento-card  { padding: 24px 20px; }
-  .bento-title { font-size: 1.05rem; }
-  /* Services section: reduce padding and compact wide cards */
-  #services { padding: 52px 0; }
-  #services .section-header { margin-bottom: 20px; }
-  .bento-wide .bento-desc {
-    display: -webkit-box; -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .bento-wide .bento-chips { display: none; }
-  .bento-wide,
-  .bento-accent-card { padding: 22px 18px; }
+  /* Bento: handled by ≤540px block above; just reduce section padding */
+  #services { padding: 44px 0; }
+  #services .section-header { margin-bottom: 16px; }
 
   /* Founder */
   .founder-photo { min-height: 260px; }
