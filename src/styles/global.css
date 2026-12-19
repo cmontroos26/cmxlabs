@@ -1761,8 +1761,16 @@ button { font-family: inherit; }
 
 /* ── ≤900px ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* Remove founder tag overlay on mobile — keep the photo clean */
-  .hero-founder-tag { display: none; }
+  /* Founder tag: visible but crisp — solid bg, no backdrop-filter blur */
+  .hero-founder-tag {
+    display: flex;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(7,7,12,0.88) !important;
+    -webkit-font-smoothing: antialiased;
+    transform: translateZ(0);
+    isolation: isolate;
+  }
   .hero-bottom-fade { height: 140px; }
 
   /* CMX section: solid dark bg, cards above, clean image strip below */
@@ -1781,20 +1789,21 @@ button { font-family: inherit; }
     -webkit-backdrop-filter: none;
     background: rgba(255,255,255,0.05);
   }
-  /* Cleaner cards: no chips on C/M/X, no desc on Labs */
+  /* Cleaner cards: no chips, no desc on any card on mobile */
   .cmx-col:not(.cmx-col-labs) .cmx-col-chips { display: none; }
   .cmx-col-labs .cmx-col-desc { display: none; }
+  .cmx-col-labs .cmx-col-chips { display: none; }
   /* Mobile image strip — clean portrait below the cards */
   .cmx-image-mobile {
     display: block;
-    width: 100%; height: 340px;
+    width: 100%; height: 440px;
     overflow: hidden; position: relative;
     margin-top: 20px;
   }
   .cmx-image-mobile img {
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: 50% 12%;
+    object-position: 50% 18%;
     display: block;
   }
 
