@@ -775,6 +775,7 @@ button { font-family: inherit; }
   background-position: 50% 25%;
   background-attachment: fixed;
 }
+.cmx-bg { display: none; } /* shown only on mobile via media query */
 /* Overlay: heavy dark top merges seamlessly with hero, image reveals in middle, fades at bottom */
 .cmx-section::before {
   content: '';
@@ -835,8 +836,8 @@ button { font-family: inherit; }
 }
 @media (max-width: 900px) { .cmx-cols { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 540px) {
-  .cmx-cols { grid-template-columns: 1fr; }
-  .cmx-col  { padding: 32px 24px; }
+  /* Keep 2-col grid matching desktop style — cards are simple enough to work at ~170px */
+  .cmx-col { padding: 28px 16px; }
 }
 
 /* ─── SERVICES — BENTO GRID ──────────────────────────────── */
@@ -1875,7 +1876,7 @@ button { font-family: inherit; }
 
   /* CMX cards */
   .cmx-col   { padding: 28px 20px; }
-  .cmx-letter { font-size: 2.8rem; }
+  .cmx-letter { font-size: 2.4rem; }
 
   /* Bento cards */
   .bento-card  { padding: 24px 20px; }

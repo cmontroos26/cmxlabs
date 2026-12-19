@@ -27,7 +27,37 @@
       follower.style.left = fx + 'px';
       follower.style.top  = fy + 'px';
       requestAnimationFrame(animCursor);
-    })();
+    
+  /* ----------------------------------------------------------
+     CMX SECTION — mobile parallax
+     background-attachment:fixed is broken on mobile browsers.
+     Move the .cmx-bg div with translateY on scroll instead.
+  ---------------------------------------------------------- */
+  (function () {
+    if (!window.matchMedia('(max-width: 900px)').matches) return;
+    const section = document.querySelector('.cmx-section');
+    const bg      = document.querySelector('.cmx-bg');
+    if (!section || !bg) return;
+
+    let ticking = false;
+    function update() {
+      const rect = section.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      // 0 = section just entering from bottom, 1 = section just leaving at top
+      const progress = 1 - (rect.top + rect.height) / (viewH + rect.height);
+      const p = Math.max(0, Math.min(1, progress));
+      // bg drifts ±35px relative to content (70px total range)
+      const offset = (p - 0.5) * -70;
+      bg.style.transform = 'translateY(' + offset + 'px) translateZ(0)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update(); // set initial position
+  })();
+
+})();
 
     document.querySelectorAll('a,button,input,textarea,select,label')
       .forEach(el => {
