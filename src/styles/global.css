@@ -911,9 +911,37 @@ button { font-family: inherit; }
   .bento-accent-card { grid-column: span 1; }
 }
 @media (max-width: 540px) {
-  .bento-grid { grid-template-columns: 1fr; }
-  .bento-wide, .bento-accent-card { grid-column: span 1; }
-  .bento-card { padding: 28px 24px; }
+  /* 2-column hybrid: wide/accent cards stay full-width, small cards go 2-per-row */
+  .bento-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .bento-wide  { grid-column: span 2; }
+  .bento-accent-card { grid-column: span 2; }
+  /* Full-width cards keep comfortable padding */
+  .bento-wide,
+  .bento-accent-card { padding: 28px 24px; }
+  /* Compact 2-col cards */
+  .bento-card:not(.bento-wide):not(.bento-accent-card) {
+    padding: 20px 14px; gap: 10px;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-num {
+    font-size: .6rem;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-icon svg {
+    width: 16px; height: 16px;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-title {
+    font-size: .88rem; letter-spacing: -.01em;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-desc {
+    font-size: .78rem; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bento-card:not(.bento-wide):not(.bento-accent-card) .bento-chips {
+    display: none;
+  }
 }
 
 /* ─── PILLARS ────────────────────────────────────────────── */
@@ -1777,10 +1805,19 @@ button { font-family: inherit; }
 
   /* Founder / About */
   .founder-photo    { min-height: 300px; }
-  .founder-content  { padding: 28px 24px; gap: 12px; }
+  .founder-content  { padding: 28px 24px; gap: 10px; }
   .founder-name     { font-size: 1.3rem; }
+  .founder-bio      { font-size: .88rem; line-height: 1.65; }
   .ahs-n            { font-size: 1.35rem; }
-  .about-home-stats { gap: 18px; padding: 18px 0 6px; }
+  /* Force all 3 stats into one row with equal columns */
+  .about-home-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; padding: 18px 0 6px;
+    border-top: 1px solid var(--bd);
+  }
+  .ahs-item { border-right: 1px solid var(--bd); padding: 0 12px; }
+  .ahs-item:first-child { padding-left: 0; }
+  .ahs-item:last-child  { border-right: none; }
 
   /* Final CTA: stack buttons */
   .final-cta-btns { flex-direction: column; align-items: stretch; }
@@ -1816,8 +1853,10 @@ button { font-family: inherit; }
   /* Founder */
   .founder-photo { min-height: 260px; }
 
-  /* Stats wrap cleanly */
-  .about-home-stats { flex-wrap: wrap; gap: 16px 24px; }
+  /* Stats: keep 3-col grid, just shrink numbers */
+  .ahs-n { font-size: 1.1rem; }
+  .ahs-l { font-size: .68rem; }
+  .ahs-item { padding: 0 8px; }
 
   /* Case study hero */
   .case-hero-title { font-size: clamp(1.8rem, 9vw, 2.4rem); }
