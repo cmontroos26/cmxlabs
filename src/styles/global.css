@@ -1643,12 +1643,11 @@ button { font-family: inherit; }
 }
 .footer .container { display: flex; flex-direction: column; gap: 56px; }
 .footer-main {
-  display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+  display: grid; grid-template-columns: 1.6fr 1fr;
   gap: 48px; align-items: start;
 }
 .footer-brand { display: flex; flex-direction: column; gap: 18px; }
 .footer-desc  { font-size: .9rem; color: var(--t2); max-width: 320px; line-height: 1.75; }
-.footer-nav   { display: contents; }
 .footer-col   { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
 .fc-title {
   font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -1667,12 +1666,8 @@ button { font-family: inherit; }
   padding-top: 28px; border-top: 1px solid var(--bd);
   font-size: .78rem; color: var(--t3);
 }
-@media (max-width: 860px) {
-  .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-brand { grid-column: 1 / -1; }
-}
-@media (max-width: 540px) {
-  .footer-main { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  .footer-main { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 480px) {
   .footer { padding: 56px 0 32px; }
