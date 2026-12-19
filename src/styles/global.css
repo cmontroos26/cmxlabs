@@ -764,9 +764,9 @@ button { font-family: inherit; }
 .cmx-section {
   padding: 120px 0 160px;
   position: relative; z-index: 1;
-  background-image: url('/assets/IMG_8900.WEBP');
+  background-image: url('/assets/IMG_8908.WEBP');
   background-size: cover;
-  background-position: 50% 25%;
+  background-position: 50% 40%;
   background-attachment: fixed;
 }
 .cmx-bg { display: none; } /* shown only on mobile via media query */
