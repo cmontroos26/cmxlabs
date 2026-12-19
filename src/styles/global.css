@@ -1711,12 +1711,22 @@ button { font-family: inherit; }
   font-size: .78rem; color: var(--t3);
 }
 @media (max-width: 600px) {
-  .footer-main { grid-template-columns: 1fr; gap: 36px; }
-}
-@media (max-width: 480px) {
   .footer { padding: 48px 0 28px; }
-  .footer .container { gap: 36px; }
-  .footer-bottom { flex-direction: column; gap: 6px; text-align: center; font-size: .72rem; }
+  .footer .container { gap: 28px; }
+  .footer-main { grid-template-columns: 1fr; gap: 24px; }
+  /* Tighter brand block */
+  .footer-brand { gap: 10px; }
+  .footer-desc { font-size: .85rem; line-height: 1.6; }
+  /* Connect links: 2-column grid so 4 links become 2 rows */
+  .footer-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .fc-title { grid-column: span 2; }
+  .footer-cta-link { margin-top: 0; }
+  /* Bottom bar */
+  .footer-bottom { flex-direction: column; gap: 4px; text-align: center; font-size: .72rem; }
 }
 
 /* ═══════════════════════════════════════════════════════════
