@@ -74,6 +74,7 @@ const row2 = [...shifted, ...shifted];
   <!-- CMX MEANING -->
   <section class="cmx-section" aria-label="What CMX stands for">
     <!-- Mobile parallax bg — desktop uses CSS background-attachment:fixed -->
+    <!-- Desktop parallax bg — hidden on mobile -->
     <div class="cmx-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="fc-header sr">
@@ -120,6 +121,12 @@ const row2 = [...shifted, ...shifted];
 
       </div>
     </div>
+
+    <!-- Mobile-only: clean portrait image strip below the cards -->
+    <div class="cmx-image-mobile" aria-hidden="true">
+      <img src="/assets/IMG_8900.WEBP" alt="" loading="lazy" decoding="async" />
+    </div>
+
   </section>
 
   <!-- CLIENT TICKER -->
