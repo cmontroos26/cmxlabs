@@ -495,13 +495,7 @@ button { font-family: inherit; }
     height: 380px;
     border-radius: 16px;
   }
-  .hero-founder-tag {
-    bottom: 14px; left: 14px; right: 14px;
-    /* backdrop-filter causes blurry text on mobile — use opaque bg instead */
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(7,7,12,0.90);
-  }
+  .hero-founder-tag { bottom: 14px; left: 14px; right: 14px; }
 }
 
 /* ─── MARQUEE STRIP ──────────────────────────────────────── */
@@ -1766,36 +1760,60 @@ button { font-family: inherit; }
 
 /* ── ≤900px ──────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* CMX: background-attachment:fixed is broken on all mobile browsers.
-     Use scroll with a lighter overlay so the portrait is actually visible. */
-  .cmx-section {
-    background-attachment: scroll;
-    background-position: 50% 25%;
-    padding: 80px 0 100px;
+  /* Founder tag: backdrop-filter causes blurry text on mobile */
+  .hero-founder-tag {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(7,7,12,0.92);
+    -webkit-font-smoothing: antialiased;
+    transform: translateZ(0);
   }
+  /* Longer hero fade so there's breathing room before CMX section */
+  .hero-bottom-fade { height: 180px; }
+
+  /* CMX: use .cmx-bg div for JS parallax (background-attachment:fixed broken on mobile) */
+  .cmx-section {
+    background-image: none;
+    background-attachment: scroll;
+    overflow: hidden;
+    padding: 110px 0 100px;
+  }
+  /* Parallax bg div — moved by JS rAF loop */
+  .cmx-bg {
+    display: block;
+    position: absolute;
+    top: -25%; bottom: -25%; left: 0; right: 0;
+    background-image: url('/assets/IMG_8900.WEBP');
+    background-size: cover;
+    background-position: 50% 25%;
+    will-change: transform;
+    z-index: 0;
+  }
+  /* Fully opaque at top → seamlessly merges with hero's dark fade */
   .cmx-section::before {
+    z-index: 1;
     background: linear-gradient(
       to bottom,
-      rgba(7,7,12,0.70) 0%,
-      rgba(7,7,12,0.22) 20%,
-      rgba(7,7,12,0.12) 50%,
-      rgba(7,7,12,0.28) 80%,
-      rgba(7,7,12,0.75) 100%
+      rgba(7,7,12,1.00) 0%,
+      rgba(7,7,12,0.95) 10%,
+      rgba(7,7,12,0.30) 28%,
+      rgba(7,7,12,0.14) 50%,
+      rgba(7,7,12,0.34) 72%,
+      rgba(7,7,12,0.88) 100%
     );
   }
-  /* More transparent cards so portrait shows through the frosted glass */
+  /* Transparent cards so portrait shows through frosted glass */
   .cmx-col { background: rgba(7,7,12,0.58); }
-  .cmx-col:hover { background: rgba(7,7,12,0.48); }
-  .hero-bottom-fade { height: 100px; }
-  /* Contact stacked gap */
+  .cmx-col:hover { background: rgba(7,7,12,0.46); }
+  .fc-header,
+  .cmx-cols { z-index: 2; }
+
+  /* Contact */
   .contact-grid { gap: 28px; }
-  /* Hide contact items on mobile — info is in the footer */
   .contact-details { display: none; }
   .contact-desc { margin-bottom: 14px; font-size: .88rem; }
-  /* Hide form labels — placeholders carry the info, labels add visual clutter */
   .form-group label { display: none; }
   .contact-form { gap: 10px; }
-  /* Shorter textarea on mobile */
   .contact-form textarea { min-height: 100px; }
 }
 
