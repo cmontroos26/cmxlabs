@@ -334,6 +334,12 @@ button { font-family: inherit; }
   background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 40%, rgba(7,7,12,.6) 100%);
 }
 
+.hero-bottom-fade {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 180px; pointer-events: none; z-index: 3;
+  background: linear-gradient(to bottom, transparent 0%, rgba(7,7,12,0.85) 70%, var(--bg) 100%);
+}
+
 .hero-center {
   position: relative; z-index: 2;
   padding-top: 60px; padding-bottom: 72px;
@@ -756,23 +762,24 @@ button { font-family: inherit; }
 
 /* ─── CMX SECTION ────────────────────────────────────────── */
 .cmx-section {
-  padding: 100px 0 200px;
+  padding: 120px 0 160px;
   position: relative; z-index: 1;
-  background-image: url('/assets/founder-working.webp');
+  background-image: url('/assets/IMG_8900.WEBP');
   background-size: cover;
-  background-position: center 35%;
+  background-position: 50% 25%;
   background-attachment: fixed;
 }
-/* Vignette: dark only at top/bottom edges — keeps label readable, image crisp in middle */
+/* Overlay: heavy dark top merges seamlessly with hero, image reveals in middle, fades at bottom */
 .cmx-section::before {
   content: '';
   position: absolute; inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(7,7,12,0.72) 0%,
-    rgba(7,7,12,0.08) 20%,
-    rgba(7,7,12,0.08) 80%,
-    rgba(7,7,12,0.72) 100%
+    rgba(7,7,12,0.95) 0%,
+    rgba(7,7,12,0.50) 22%,
+    rgba(7,7,12,0.28) 50%,
+    rgba(7,7,12,0.55) 78%,
+    rgba(7,7,12,0.90) 100%
   );
   z-index: 0;
 }
@@ -1700,9 +1707,21 @@ button { font-family: inherit; }
   /* iOS Safari: background-attachment:fixed breaks completely */
   .cmx-section {
     background-attachment: scroll;
-    background-position: center center;
+    background-position: 50% 20%;
     padding: 72px 0 80px;
   }
+  /* Lighten overlay on mobile so static image is still visible */
+  .cmx-section::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(7,7,12,0.88) 0%,
+      rgba(7,7,12,0.42) 20%,
+      rgba(7,7,12,0.22) 50%,
+      rgba(7,7,12,0.42) 80%,
+      rgba(7,7,12,0.85) 100%
+    );
+  }
+  .hero-bottom-fade { height: 100px; }
   /* Contact stacked gap */
   .contact-grid { gap: 48px; }
 }
