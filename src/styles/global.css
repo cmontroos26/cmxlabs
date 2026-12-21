@@ -1666,7 +1666,6 @@ button { font-family: inherit; }
   font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
   color: var(--t3); white-space: nowrap;
 }
-.showcase-nav-actions { display: flex; align-items: center; gap: 20px; }
 .showcase-visit-link {
   font-size: .875rem; font-weight: 600; color: var(--purple-mid);
   white-space: nowrap; transition: color .2s;
@@ -1677,12 +1676,19 @@ button { font-family: inherit; }
   .showcase-visit-link { font-size: .8rem; }
 }
 @media (max-width: 480px) {
-  /* Show only the diamond icon — clip the wordmark */
-  .showcase-nav .nav-logo { overflow: hidden; width: 44px; flex-shrink: 0; }
-  .showcase-nav .nav-logo svg { height: 38px; display: block; }
-  .showcase-visit-link { font-size: .78rem; }
-  .showcase-nav-actions { gap: 10px; }
-  .showcase-nav-actions .btn-nav-cta { padding: 8px 14px; font-size: .78rem; }
+  /* 2-row layout: row 1 = logo + visit link, row 2 = label + cta button */
+  .showcase-nav { height: auto; }
+  .showcase-nav-inner {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    row-gap: 8px;
+    column-gap: 0;
+    align-items: center;
+  }
+  .showcase-nav .nav-logo   { order: 1; flex: 1; }
+  .showcase-visit-link      { order: 2; font-size: .8rem; }
+  .showcase-nav-label       { order: 3; flex: 1; display: block !important; }
+  .showcase-nav .btn-nav-cta { order: 4; font-size: .8rem; padding: 8px 14px; }
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────── */
@@ -1919,8 +1925,7 @@ button { font-family: inherit; }
   /* Form spacing */
   .contact-form { gap: 14px; }
 
-  /* Showcase nav */
-  .showcase-nav-inner { padding: 0 16px; gap: 12px; }
+  /* Showcase nav padding handled by its own ≤480px block */
 }
 
 /* ─── MAGNETIC + TILT (JS-driven, desktop only) ─────────── */
