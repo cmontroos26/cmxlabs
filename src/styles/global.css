@@ -1671,24 +1671,34 @@ button { font-family: inherit; }
   white-space: nowrap; transition: color .2s;
 }
 .showcase-visit-link:hover { color: var(--t1); }
-@media (max-width: 640px) {
-  .showcase-nav-label { display: none; }
-  .showcase-visit-link { font-size: .8rem; }
-}
+
+/* Desktop: row wrappers are invisible — children flow as direct flex children */
+.snr-top, .snr-bottom { display: contents; }
+
+/* ≤480px: 2-row stacked layout */
 @media (max-width: 480px) {
-  /* 2-row layout: row 1 = logo + visit link, row 2 = label + cta button */
   .showcase-nav { height: auto; }
   .showcase-nav-inner {
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0;
     padding: 10px 16px;
-    row-gap: 8px;
-    column-gap: 0;
-    align-items: center;
+    align-items: stretch;
   }
-  .showcase-nav .nav-logo   { order: 1; flex: 1; }
-  .showcase-visit-link      { order: 2; font-size: .8rem; }
-  .showcase-nav-label       { order: 3; flex: 1; display: block !important; }
-  .showcase-nav .btn-nav-cta { order: 4; font-size: .8rem; padding: 8px 14px; }
+  .snr-top, .snr-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .snr-top { padding-bottom: 10px; border-bottom: 1px solid var(--bd); }
+  .snr-bottom { padding-top: 10px; }
+  .showcase-nav-label { display: block; font-size: .68rem; }
+  .showcase-visit-link { font-size: .8rem; }
+  .showcase-nav .btn-nav-cta { padding: 8px 14px; font-size: .8rem; }
+}
+@media (min-width: 481px) and (max-width: 640px) {
+  .showcase-nav-label { display: none; }
+  .showcase-visit-link { font-size: .8rem; }
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────── */
