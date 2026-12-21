@@ -1677,10 +1677,12 @@ button { font-family: inherit; }
   .showcase-visit-link { font-size: .8rem; }
 }
 @media (max-width: 480px) {
-  .showcase-nav .nav-logo svg { height: 38px; }
-  .showcase-visit-link { font-size: .75rem; }
-  .showcase-nav-actions { gap: 12px; }
-  .showcase-nav-actions .btn-nav-cta { padding: 8px 14px; font-size: .8rem; }
+  /* Show only the diamond icon — clip the wordmark */
+  .showcase-nav .nav-logo { overflow: hidden; width: 44px; flex-shrink: 0; }
+  .showcase-nav .nav-logo svg { height: 38px; display: block; }
+  .showcase-visit-link { font-size: .78rem; }
+  .showcase-nav-actions { gap: 10px; }
+  .showcase-nav-actions .btn-nav-cta { padding: 8px 14px; font-size: .78rem; }
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────── */
