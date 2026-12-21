@@ -1,4 +1,6 @@
 ---
+interface Props { showVisitLink?: boolean; }
+const { showVisitLink = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -36,6 +38,12 @@ const year = new Date().getFullYear();
       </div>
 
     </div>
+
+    {showVisitLink && (
+      <div class="footer-visit-row sr">
+        <a href="/" class="footer-visit-link">Visit full website &rarr;</a>
+      </div>
+    )}
 
     <div class="footer-bottom sr">
       <span>&copy; {year} CMX Labs &middot; All rights reserved</span>
