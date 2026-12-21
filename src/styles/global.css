@@ -1676,8 +1676,11 @@ button { font-family: inherit; }
   .showcase-nav-label { display: none; }
   .showcase-visit-link { font-size: .8rem; }
 }
-@media (max-width: 420px) {
-  .showcase-visit-link { display: none; }
+@media (max-width: 480px) {
+  .showcase-nav .nav-logo svg { height: 38px; }
+  .showcase-visit-link { font-size: .75rem; }
+  .showcase-nav-actions { gap: 12px; }
+  .showcase-nav-actions .btn-nav-cta { padding: 8px 14px; font-size: .8rem; }
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────── */
