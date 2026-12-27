@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinton Montroos — CMX Labs</title>
   <meta name="description" content="Founder & Lead Developer at CMX Labs. Tap the card to connect." />
-
-  <!-- Open Graph -->
   <meta property="og:type"        content="profile" />
   <meta property="og:title"       content="Clinton Montroos — CMX Labs" />
   <meta property="og:description" content="Founder & Lead Developer. Tap to call, email or save contact." />
@@ -14,17 +12,11 @@
   <meta property="og:image"       content="https://www.cmxlabs.io/card/preview.jpg" />
   <meta name="twitter:card"       content="summary_large_image" />
   <meta name="theme-color"        content="#07070C" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ═══════════════════════════════════════════════
-       CMX Labs — Digital Business Card
-       cmxlabs.io/card
-    ═══════════════════════════════════════════════ */
-
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -37,72 +29,91 @@
       --bd:     rgba(255,255,255,0.08);
     }
 
-    html, body {
-      height: 100%;
+    html { height: 100%; }
+
+    body {
+      min-height: 100%;
       background: var(--bg);
       color: var(--t1);
       font-family: 'Inter', -apple-system, sans-serif;
-      overflow: hidden;
+      /* overflow-y scrolls when actions are visible */
+      overflow-x: hidden;
     }
 
-    /* Full-screen scene */
+    /* ─── AMBIENT BACKGROUND ─────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 25%, rgba(124,110,250,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 70% 75%, rgba(45,212,191,0.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── SCENE ──────────────────────────────────── */
+    /* Front state: card perfectly centered, nothing else visible */
+    /* Back state: card top-aligned, actions below, scroll enabled */
     .scene {
-      width: 100%;
-      height: 100%;
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 36px;
-      padding: 32px 20px;
-      position: relative;
-      overflow: hidden;
+      padding: 0 20px;
     }
 
-    /* Ambient background glow */
-    .scene::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 30%, rgba(124,110,250,0.09) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 70% 70%, rgba(45,212,191,0.05) 0%, transparent 55%);
-      pointer-events: none;
+    /* ─── CARD WRAPPER ───────────────────────────── */
+    /* Fills viewport height when front is showing — centers card */
+    .card-wrap {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      /* front: takes full viewport so card is centered */
+      min-height: 100svh;
+      justify-content: center;
+      padding: 40px 0 32px;
+      transition: min-height 0.5s ease, padding 0.5s ease;
+    }
+    .card-wrap.flipped {
+      min-height: 0;
+      justify-content: flex-start;
+      padding: 48px 0 24px;
     }
 
     /* ─── CARD 3D STAGE ──────────────────────────── */
     .card-stage {
       position: relative;
       perspective: 1100px;
-      /* 85:55 ratio, max width on small screens */
-      width: min(420px, 92vw);
+      width: 100%;
+      max-width: 480px;
       flex-shrink: 0;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       outline: none;
+      border: none;
+      background: none;
+      padding: 0;
     }
-    .card-stage:focus-visible .card-flipper {
-      box-shadow: 0 0 0 3px var(--purple);
-    }
-
     .card-stage::after {
       content: '';
       display: block;
-      padding-bottom: calc(100% * 55 / 85); /* maintain 85:55 ratio */
+      padding-bottom: calc(100% * 55 / 85);
+    }
+    .card-stage:focus-visible .card-flipper {
+      outline: 3px solid var(--purple);
+      outline-offset: 6px;
+      border-radius: 5%;
     }
 
-    /* Floating animation while showing front */
     @keyframes float {
-      0%,100% { transform: translateY(0px)   rotate(-0.3deg); }
+      0%,100% { transform: translateY(0px) rotate(-0.3deg); }
       50%      { transform: translateY(-14px) rotate(0.3deg); }
-    }
-
-    .card-stage.floating .card-flipper {
-      animation: float 5s ease-in-out infinite;
-    }
-    /* Stop floating when flipped — card is settled, easier to read */
-    .card-stage.flipped .card-flipper {
-      animation: none;
     }
 
     .card-flipper {
@@ -111,17 +122,17 @@
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
       border-radius: 5%;
+      animation: float 5s ease-in-out infinite;
       box-shadow:
         0 0 0 1px rgba(255,255,255,0.07),
-        0 20px 60px rgba(0,0,0,0.6),
+        0 24px 70px rgba(0,0,0,0.65),
         0 6px 20px  rgba(0,0,0,0.4);
     }
-
     .card-stage.flipped .card-flipper {
       transform: rotateY(180deg);
+      animation: none;
     }
 
-    /* Both faces */
     .card-face {
       position: absolute;
       inset: 0;
@@ -130,7 +141,6 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-
     .card-face img {
       width: 100%;
       height: 100%;
@@ -140,59 +150,50 @@
       user-select: none;
       -webkit-user-drag: none;
     }
+    .card-back-face { transform: rotateY(180deg); }
 
-    .card-back-face {
-      transform: rotateY(180deg);
-    }
-
-    /* ─── HINT TEXT ──────────────────────────────── */
+    /* ─── HINT ───────────────────────────────────── */
     .hint {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--t3);
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-
+    .hint.hidden {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
     .hint-dot {
-      width: 5px;
-      height: 5px;
+      width: 5px; height: 5px;
       border-radius: 50%;
       background: var(--purple);
       animation: dot-pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
     }
-
     @keyframes dot-pulse {
       0%,100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.4; transform: scale(0.6); }
+      50%      { opacity: 0.35; transform: scale(0.55); }
     }
 
-    .hint.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* ─── ACTION BUTTONS ─────────────────────────── */
+    /* ─── ACTIONS ────────────────────────────────── */
     .actions {
-      display: flex;
+      /* hidden: display none = zero layout impact */
+      display: none;
       flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: min(420px, 92vw);
+      gap: 10px;
+      width: 100%;
+      max-width: 480px;
+      padding: 0 0 48px;
+      /* animation is driven by JS setting opacity/transform */
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
-      pointer-events: none;
-    }
-
-    .actions.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     .btn-save {
@@ -201,7 +202,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border-radius: 14px;
       background: var(--purple);
       color: #fff;
@@ -209,9 +210,9 @@
       font-weight: 700;
       text-decoration: none;
       letter-spacing: 0.01em;
-      transition: opacity 0.2s, transform 0.2s;
+      transition: filter 0.2s, transform 0.15s;
     }
-    .btn-save:active { opacity: 0.85; transform: scale(0.98); }
+    .btn-save:active { filter: brightness(0.9); transform: scale(0.98); }
 
     .contact-links {
       display: grid;
@@ -219,7 +220,6 @@
       gap: 8px;
       width: 100%;
     }
-
     .contact-link {
       display: flex;
       align-items: center;
@@ -232,65 +232,43 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      transition: background 0.2s, transform 0.15s;
     }
     .contact-link:active { transform: scale(0.97); background: rgba(255,255,255,0.09); }
-
-    .contact-link svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      stroke: var(--teal);
-    }
-
+    .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--teal); }
     .contact-link small {
-      display: block;
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--t3);
-      letter-spacing: 0.08em;
-      margin-bottom: 1px;
+      display: block; font-size: 10px; font-weight: 500;
+      color: var(--t3); letter-spacing: 0.08em; margin-bottom: 1px;
     }
-
-    /* Website link spans full width */
     .contact-link.full { grid-column: span 2; }
 
     .btn-share {
-      width: 100%;
-      padding: 12px;
+      width: 100%; padding: 13px;
       border-radius: 12px;
       background: transparent;
       border: 1px solid var(--bd);
       color: var(--t2);
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
+      font-size: 13px; font-weight: 600;
+      font-family: inherit; cursor: pointer;
       letter-spacing: 0.04em;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
     .btn-share:active { background: rgba(255,255,255,0.05); }
 
-    /* ─── FLIP-BACK HINT ─────────────────────────── */
     .flip-back {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--t3);
-      cursor: pointer;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--t3); cursor: pointer;
       transition: color 0.2s;
       -webkit-tap-highlight-color: transparent;
-      background: none;
-      border: none;
-      font-family: inherit;
+      background: none; border: none; font-family: inherit;
+      align-self: center; padding: 4px 0;
     }
     .flip-back:hover { color: var(--t2); }
 
-    /* ─── REDUCED MOTION ─────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
-      .card-flipper, .actions, .hint { transition-duration: 0.01ms !important; }
-      .card-stage.floating .card-flipper { animation: none; }
+      .card-flipper { animation: none !important; transition-duration: 0.01ms !important; }
+      .hint, .actions { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -298,39 +276,37 @@
 
   <div class="scene">
 
-    <!-- Card -->
-    <button
-      class="card-stage floating"
-      id="card"
-      aria-label="Business card — tap to flip"
-      aria-pressed="false"
-      tabindex="0"
-    >
-      <div class="card-flipper">
-        <div class="card-face card-front-face">
-          <img src="/card/front.jpg" alt="CMX Labs — Where ideas meet execution." draggable="false" />
+    <div class="card-wrap" id="cardWrap">
+
+      <!-- Card -->
+      <button class="card-stage" id="card"
+        aria-label="Business card — tap to flip"
+        aria-pressed="false" tabindex="0">
+        <div class="card-flipper">
+          <div class="card-face card-front-face">
+            <img src="/card/front.jpg" alt="CMX Labs — Where ideas meet execution." draggable="false" />
+          </div>
+          <div class="card-face card-back-face">
+            <img src="/card/back.jpg" alt="Clinton Montroos, Founder & Lead Developer at CMX Labs" draggable="false" />
+          </div>
         </div>
-        <div class="card-face card-back-face">
-          <img src="/card/back.jpg" alt="Clinton Montroos, Founder & Lead Developer at CMX Labs" draggable="false" />
-        </div>
+      </button>
+
+      <!-- Hint shown while front is visible -->
+      <div class="hint" id="hint">
+        <div class="hint-dot"></div>
+        Tap the card to flip
       </div>
-    </button>
 
-    <!-- Tap hint (front) -->
-    <div class="hint" id="hint">
-      <div class="hint-dot"></div>
-      Tap the card to flip
-    </div>
+    </div><!-- /card-wrap -->
 
-    <!-- Actions (revealed after flip) -->
+    <!-- Actions: revealed after flip, outside card-wrap so they flow below -->
     <div class="actions" id="actions">
 
       <a class="btn-save" href="/card/Clinton_Montroos.vcf" download>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
         </svg>
         Save Contact
       </a>
@@ -340,32 +316,19 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>
           </svg>
-          <div>
-            <small>Call</small>
-            +599 9 540 1438
-          </div>
+          <div><small>Call</small>+599 9 540 1438</div>
         </a>
-
         <a class="contact-link" href="mailto:info@cmxlabs.io">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
           </svg>
-          <div>
-            <small>Email</small>
-            info@cmxlabs.io
-          </div>
+          <div><small>Email</small>info@cmxlabs.io</div>
         </a>
-
         <a class="contact-link full" href="https://www.cmxlabs.io">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>
           </svg>
-          <div>
-            <small>Website</small>
-            cmxlabs.io
-          </div>
+          <div><small>Website</small>cmxlabs.io</div>
         </a>
       </div>
 
@@ -374,10 +337,11 @@
 
     </div>
 
-  </div>
+  </div><!-- /scene -->
 
   <script>
     const card     = document.getElementById('card');
+    const cardWrap = document.getElementById('cardWrap');
     const hint     = document.getElementById('hint');
     const actions  = document.getElementById('actions');
     const shareBtn = document.getElementById('share');
@@ -387,15 +351,35 @@
 
     function flip() {
       flipped = !flipped;
+
       card.classList.toggle('flipped', flipped);
-      card.classList.toggle('floating', !flipped);
       card.setAttribute('aria-pressed', flipped);
       hint.classList.toggle('hidden', flipped);
-      actions.classList.toggle('visible', flipped);
+      cardWrap.classList.toggle('flipped', flipped);
+
+      if (flipped) {
+        // Show actions: set display first, then animate in next frame
+        actions.style.display = 'flex';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          actions.style.opacity = '1';
+          actions.style.transform = 'translateY(0)';
+          // Scroll to show actions after flip animation
+          setTimeout(() => {
+            actions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 400);
+        }));
+      } else {
+        // Hide actions: fade out then display none
+        actions.style.opacity = '0';
+        actions.style.transform = 'translateY(20px)';
+        setTimeout(() => { actions.style.display = 'none'; }, 500);
+        // Scroll back to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     card.addEventListener('click', flip);
-    flipBack.addEventListener('click', (e) => { e.stopPropagation(); flip(); });
+    flipBack.addEventListener('click', e => { e.stopPropagation(); flip(); });
 
     // Share
     shareBtn.addEventListener('click', async () => {
