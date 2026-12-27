@@ -105,7 +105,7 @@
       display: block;
       padding-bottom: calc(100% * 55 / 85);
     }
-    .card-stage:focus-visible .card-flipper {
+    .card-stage:focus-visible .card-float {
       outline: 3px solid var(--purple);
       outline-offset: 6px;
       border-radius: 5%;
@@ -116,21 +116,32 @@
       50%      { transform: translateY(-14px) rotate(0.3deg); }
     }
 
+    /* Float wrapper — handles floating animation only, never conflicts with flip */
+    .card-float {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      animation: float 5s ease-in-out infinite;
+      border-radius: 5%;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.07),
+        0 24px 70px rgba(0,0,0,0.65),
+        0 6px 20px  rgba(0,0,0,0.4);
+    }
+    .card-stage.flipped .card-float {
+      animation: none;
+    }
+
+    /* Flipper — handles rotateY transition only */
     .card-flipper {
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
       border-radius: 5%;
-      animation: float 5s ease-in-out infinite;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.07),
-        0 24px 70px rgba(0,0,0,0.65),
-        0 6px 20px  rgba(0,0,0,0.4);
     }
     .card-stage.flipped .card-flipper {
       transform: rotateY(180deg);
-      animation: none;
     }
 
     .card-face {
@@ -267,7 +278,8 @@
     .flip-back:hover { color: var(--t2); }
 
     @media (prefers-reduced-motion: reduce) {
-      .card-flipper { animation: none !important; transition-duration: 0.01ms !important; }
+      .card-float { animation: none !important; }
+      .card-flipper { transition-duration: 0.01ms !important; }
       .hint, .actions { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -282,12 +294,14 @@
       <button class="card-stage" id="card"
         aria-label="Business card — tap to flip"
         aria-pressed="false" tabindex="0">
-        <div class="card-flipper">
-          <div class="card-face card-front-face">
-            <img src="/card/front.jpg" alt="CMX Labs — Where ideas meet execution." draggable="false" />
-          </div>
-          <div class="card-face card-back-face">
-            <img src="/card/back.jpg" alt="Clinton Montroos, Founder & Lead Developer at CMX Labs" draggable="false" />
+        <div class="card-float">
+          <div class="card-flipper">
+            <div class="card-face card-front-face">
+              <img src="/card/front.jpg" alt="CMX Labs — Where ideas meet execution." draggable="false" />
+            </div>
+            <div class="card-face card-back-face">
+              <img src="/card/back.jpg" alt="Clinton Montroos, Founder & Lead Developer at CMX Labs" draggable="false" />
+            </div>
           </div>
         </div>
       </button>
