@@ -424,9 +424,9 @@
         requestAnimationFrame(() => requestAnimationFrame(() => {
           actions.style.opacity = '1';
           actions.style.transform = 'translateY(0)';
-          // Scroll to show actions after flip animation
+          // Scroll to top so the portrait card is fully visible
           setTimeout(() => {
-            actions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }, 400);
         }));
       } else {
