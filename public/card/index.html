@@ -92,6 +92,8 @@
       perspective: 1100px;
       width: 100%;
       max-width: 480px;
+      /* landscape ratio for front face */
+      aspect-ratio: 85 / 55;
       flex-shrink: 0;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -99,11 +101,14 @@
       border: none;
       background: none;
       padding: 0;
+      /* morph to portrait when flipped — same duration as the flip itself */
+      transition: aspect-ratio 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+                  max-width    0.75s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .card-stage::after {
-      content: '';
-      display: block;
-      padding-bottom: calc(100% * 55 / 85);
+    /* Portrait shape for back face */
+    .card-stage.flipped {
+      aspect-ratio: 55 / 85;
+      max-width: 300px;
     }
     .card-stage:focus-visible .card-float {
       outline: 3px solid var(--purple);
